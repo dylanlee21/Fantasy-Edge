@@ -1,150 +1,151 @@
 team_id,team_name,owner,record,points_for,points_against,player,position,lineup_slot
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Brandon Aubrey,K,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Brock Bowers,TE,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Caleb Douglas,WR,Bench
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Mike Evans,WR,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Dak Prescott,QB,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,A.J. Brown,WR,Bench
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,D'Andre Swift,RB,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Amon-Ra St. Brown,WR,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Tyler Allgeier,RB,Bench
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,George Pickens,WR,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,James Cook III,RB,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Parker Washington,WR,Bench
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Zach Charbonnet,RB,Start
-1,Bradyfig,Bradyfig,7-4,1615.46,1518.18,Minnesota Vikings,DEF,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Dalton Kincaid,TE,Bench
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Xavier Worthy,WR,Bench
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Devaughn Vele,WR,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,RJ Harvey,RB,Bench
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Tai Felton,WR,Bench
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Tetairoa McMillan,WR,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Ashton Jeanty,RB,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Jason Myers,K,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Mark Andrews,TE,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Jonathan Taylor,RB,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Jaylen Warren,RB,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Jordan Mason,RB,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Aaron Rodgers,QB,Bench
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,C.J. Stroud,QB,Start
-2,DiddyFlick547,DiddyFlick547,1-10,1299.7,1513.82,Denver Broncos,DEF,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Sam LaPorta,TE,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Malik Washington,WR,Bench
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Cam Skattebo,RB,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Corey Kiner,RB,Bench
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Luther Burden III,WR,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Josh Allen,QB,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,DK Metcalf,WR,Bench
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Tony Pollard,RB,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Jordan Love,QB,Bench
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Evan McPherson,K,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Christian Watson,WR,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Brenton Strange,TE,Bench
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Bijan Robinson,RB,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,Zay Flowers,WR,Start
-3,theNaberzsawmyPenix,Sawly,7-4,1444.84,1402.18,New Orleans Saints,DEF,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Bucky Irving,RB,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Blake Corum,RB,Bench
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Malik Nabers,WR,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Will Reichard,K,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Colston Loveland,TE,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Carnell Tate,WR,Bench
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Emmett Johnson,RB,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Kaelon Black,RB,Bench
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Stefon Diggs,WR,Bench
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Dallas Goedert,TE,Bench
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Joe Burrow,QB,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Justin Jefferson,WR,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Ja'Marr Chase,WR,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Jahmyr Gibbs,RB,Start
-4,Get the Gat,dylannn21,9-2,1701.88,1404.6,Tampa Bay Buccaneers,DEF,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Braelon Allen,RB,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Tyler Warren,TE,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,KC Concepcion Jr.,WR,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Jonah Coleman,RB,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Courtland Sutton,WR,Bench
-5,antdom45,antdom45,5-6,1339.78,1472.3,Deebo Samuel Sr.,WR,Bench
-5,antdom45,antdom45,5-6,1339.78,1472.3,Rico Dowdle,RB,Bench
-5,antdom45,antdom45,5-6,1339.78,1472.3,Trevor Lawrence,QB,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,DeVonta Smith,WR,Bench
-5,antdom45,antdom45,5-6,1339.78,1472.3,Isaiah Likely,TE,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Garrett Wilson,WR,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Breece Hall,RB,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Cameron Dicker,K,Start
-5,antdom45,antdom45,5-6,1339.78,1472.3,Los Angeles Rams,DEF,Bench
-5,antdom45,antdom45,5-6,1339.78,1472.3,Pittsburgh Steelers,DEF,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Jayden Daniels,QB,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Emeka Egbuka,WR,Bench
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Antonio Williams,WR,Bench
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Keenan Allen,WR,Bench
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Davante Adams,WR,Bench
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Ka'imi Fairbairn,K,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Christian McCaffrey,RB,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,George Kittle,TE,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Saquon Barkley,RB,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,DJ Moore,WR,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,David Montgomery,RB,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Chuba Hubbard,RB,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Chris Olave,WR,Start
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Bryce Young,QB,Bench
-6,Rfiggy15,Rfiggy15,7-4,1562.24,1423.12,Chicago Bears,DEF,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Kirk Cousins,QB,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Cam Little,K,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Kyle Monangai,RB,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Germie Bernard,WR,Bench
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Denzel Boston,WR,Bench
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Jakobi Meyers,WR,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Jaylen Waddle,WR,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Travis Etienne Jr.,RB,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Khalil Shakir,WR,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Kyren Williams,RB,Bench
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Kenneth Walker III,RB,Bench
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Brock Purdy,QB,Bench
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Chig Okonkwo,TE,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Jaxon Smith-Njigba,WR,Start
-7,jakethomas35,jakethomas35,6-5,1427.44,1414.08,Jacksonville Jaguars,DEF,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Rashee Rice,WR,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Matthew Golden,WR,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Jacory Croskey-Merritt,RB,Bench
-8,BShields25,BShields25,5-6,1462.94,1439.36,Fernando Mendoza,QB,Bench
-8,BShields25,BShields25,5-6,1462.94,1439.36,Travis Kelce,TE,Bench
-8,BShields25,BShields25,5-6,1462.94,1439.36,Chris Boswell,K,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Jared Goff,QB,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Derrick Henry,RB,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Aaron Jones Sr.,RB,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Rhamondre Stevenson,RB,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Trey McBride,TE,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Jameson Williams,WR,Start
-8,BShields25,BShields25,5-6,1462.94,1439.36,Michael Mayer,TE,Bench
-8,BShields25,BShields25,5-6,1462.94,1439.36,Seattle Seahawks,DEF,Bench
-8,BShields25,BShields25,5-6,1462.94,1439.36,San Francisco 49ers,DEF,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Tre Tucker,WR,Bench
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Chris Rodriguez Jr.,RB,Bench
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Rome Odunze,WR,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Ladd McConkey,WR,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Jalen Coker,WR,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Bhayshul Tuten,RB,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Ollie Gordon II,RB,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Harold Fannin Jr.,TE,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Omar Cooper Jr.,WR,Bench
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Patrick Mahomes,QB,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Matthew Stafford,QB,Bench
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Josh Jacobs,RB,Bench
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Chase McLaughlin,K,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Drake London,WR,Start
-9,theandydalton,theandydalton,4-7,1301.68,1458.86,Baltimore Ravens,DEF,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Caleb Williams,QB,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Bo Nix,QB,Bench
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Spencer Shrader,K,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Omarion Hampton,RB,Bench
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Quinshon Judkins,RB,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Jordyn Tyson,WR,Bench
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,T.J. Hockenson,TE,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,CeeDee Lamb,WR,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Tee Higgins,WR,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Nico Collins,WR,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Javonte Williams,RB,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Chase Brown,RB,Start
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Tucker Kraft,TE,Bench
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Josh Downs,WR,Bench
-10,TeeDeez,jal3nlee,4-7,1330.78,1440.24,Houston Texans,DEF,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Brandon Aubrey,K,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Brock Bowers,TE,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Jeremiyah Love,RB,Bench
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Caleb Douglas,WR,Bench
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Mike Evans,WR,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Dak Prescott,QB,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Mack Hollins,WR,Bench
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,D'Andre Swift,RB,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Amon-Ra St. Brown,WR,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Tyler Allgeier,RB,Bench
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,George Pickens,WR,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,James Cook III,RB,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Parker Washington,WR,Bench
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Zach Charbonnet,RB,Start
+1,Bradyfig,Bradyfig,8-4,1767.9,1652.88,Minnesota Vikings,DEF,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Dalton Kincaid,TE,Bench
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Xavier Worthy,WR,Bench
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Devaughn Vele,WR,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,RJ Harvey,RB,Bench
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Tai Felton,WR,Bench
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Tetairoa McMillan,WR,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Ashton Jeanty,RB,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Jason Myers,K,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Mark Andrews,TE,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Jonathan Taylor,RB,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Jaylen Warren,RB,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Jordan Mason,RB,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Aaron Rodgers,QB,Bench
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,C.J. Stroud,QB,Start
+2,DiddyFlick547,DiddyFlick547,1-11,1432.44,1658.48,Denver Broncos,DEF,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Sam LaPorta,TE,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Malik Washington,WR,Bench
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Cam Skattebo,RB,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Corey Kiner,RB,Bench
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Luther Burden III,WR,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Josh Allen,QB,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,DK Metcalf,WR,Bench
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Tony Pollard,RB,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Jordan Love,QB,Bench
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Evan McPherson,K,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Christian Watson,WR,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Brenton Strange,TE,Bench
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Bijan Robinson,RB,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,Zay Flowers,WR,Start
+3,theNaberzsawmyPenix,Sawly,8-4,1569.58,1521.42,New Orleans Saints,DEF,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Bucky Irving,RB,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Blake Corum,RB,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Malik Nabers,WR,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Will Reichard,K,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Colston Loveland,TE,Bench
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Carnell Tate,WR,Bench
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Emmett Johnson,RB,Bench
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Kaelon Black,RB,Bench
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Stefon Diggs,WR,Bench
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Dallas Goedert,TE,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Joe Burrow,QB,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Justin Jefferson,WR,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Ja'Marr Chase,WR,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Jahmyr Gibbs,RB,Start
+4,Get the Gat,dylannn21,10-2,1851.62,1517.92,Tampa Bay Buccaneers,DEF,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Braelon Allen,RB,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Tyler Warren,TE,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,KC Concepcion Jr.,WR,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Jonah Coleman,RB,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Courtland Sutton,WR,Bench
+5,antdom45,antdom45,5-7,1453.1,1622.04,Deebo Samuel Sr.,WR,Bench
+5,antdom45,antdom45,5-7,1453.1,1622.04,Rico Dowdle,RB,Bench
+5,antdom45,antdom45,5-7,1453.1,1622.04,Trevor Lawrence,QB,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,DeVonta Smith,WR,Bench
+5,antdom45,antdom45,5-7,1453.1,1622.04,Isaiah Likely,TE,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Garrett Wilson,WR,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Breece Hall,RB,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Cameron Dicker,K,Start
+5,antdom45,antdom45,5-7,1453.1,1622.04,Los Angeles Rams,DEF,Bench
+5,antdom45,antdom45,5-7,1453.1,1622.04,Pittsburgh Steelers,DEF,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Jayden Daniels,QB,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Emeka Egbuka,WR,Bench
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Antonio Williams,WR,Bench
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Keenan Allen,WR,Bench
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Davante Adams,WR,Bench
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Ka'imi Fairbairn,K,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Christian McCaffrey,RB,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,George Kittle,TE,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Saquon Barkley,RB,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,DJ Moore,WR,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,David Montgomery,RB,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Chuba Hubbard,RB,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Chris Olave,WR,Start
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Bryce Young,QB,Bench
+6,Rfiggy15,Rfiggy15,7-5,1696.94,1575.56,Chicago Bears,DEF,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Kirk Cousins,QB,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Cam Little,K,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Kyle Monangai,RB,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Germie Bernard,WR,Bench
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Denzel Boston,WR,Bench
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Jakobi Meyers,WR,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Jaylen Waddle,WR,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Travis Etienne Jr.,RB,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Khalil Shakir,WR,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Kyren Williams,RB,Bench
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Kenneth Walker III,RB,Bench
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Brock Purdy,QB,Bench
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Chig Okonkwo,TE,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Jaxon Smith-Njigba,WR,Start
+7,jakethomas35,jakethomas35,6-6,1546.68,1538.82,Jacksonville Jaguars,DEF,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Rashee Rice,WR,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Matthew Golden,WR,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Jacory Croskey-Merritt,RB,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Fernando Mendoza,QB,Bench
+8,BShields25,BShields25,6-6,1610.86,1582.46,Travis Kelce,TE,Bench
+8,BShields25,BShields25,6-6,1610.86,1582.46,Chris Boswell,K,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Jared Goff,QB,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Derrick Henry,RB,Bench
+8,BShields25,BShields25,6-6,1610.86,1582.46,Aaron Jones Sr.,RB,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Rhamondre Stevenson,RB,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Trey McBride,TE,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Jameson Williams,WR,Start
+8,BShields25,BShields25,6-6,1610.86,1582.46,Michael Mayer,TE,Bench
+8,BShields25,BShields25,6-6,1610.86,1582.46,Seattle Seahawks,DEF,Bench
+8,BShields25,BShields25,6-6,1610.86,1582.46,San Francisco 49ers,DEF,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Tre Tucker,WR,Bench
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Chris Rodriguez Jr.,RB,Bench
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Rome Odunze,WR,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Ladd McConkey,WR,Bench
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Jalen Coker,WR,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Bhayshul Tuten,RB,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Ollie Gordon II,RB,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Harold Fannin Jr.,TE,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Omar Cooper Jr.,WR,Bench
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Patrick Mahomes,QB,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Matthew Stafford,QB,Bench
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Josh Jacobs,RB,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Chase McLaughlin,K,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Drake London,WR,Start
+9,theandydalton,theandydalton,5-7,1446.34,1591.6,Baltimore Ravens,DEF,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Caleb Williams,QB,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Bo Nix,QB,Bench
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Spencer Shrader,K,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Omarion Hampton,RB,Bench
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Quinshon Judkins,RB,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Jordyn Tyson,WR,Bench
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,T.J. Hockenson,TE,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,CeeDee Lamb,WR,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Tee Higgins,WR,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Nico Collins,WR,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Javonte Williams,RB,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Chase Brown,RB,Start
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Tucker Kraft,TE,Bench
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Josh Downs,WR,Bench
+10,TeeDeez,jal3nlee,4-8,1473.88,1588.16,Houston Texans,DEF,Start
