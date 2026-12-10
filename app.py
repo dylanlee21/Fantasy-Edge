@@ -172,6 +172,7 @@ app.index_string = """<!DOCTYPE html>
     .ps-ic-bye{background:#a3e635}
     .ps-ic-miss{background:#f87171;font-size:11px}
     .ps-miss{color:#f87171;font-weight:700}
+    .ps-need{color:#f2b93a;font-weight:800;background:#f2b93a1a;border-radius:4px;padding:0 5px}
     .ps-lead{font-size:13.5px;color:#cbd3df;margin:4px 0 8px}
     .ps-opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cbd3df;margin:7px 0}
     .ps-num{width:20px;height:20px;border:1.5px solid #5b6478;border-radius:50%;display:inline-flex;align-items:center;
@@ -1352,8 +1353,9 @@ def _ps_block(kind, tid, teams, win_st, loss_st):
     icon = html.Span("✓", className="ps-ic ps-ic-po") if kind == "playoffs" else html.Span("»", className="ps-ic ps-ic-bye")
     body = []
     lead_txt = {"any": "Plus any one of these:", "all": "Plus all of these:"}
-    def head(mode):
-        if mode.startswith("atleast:"): return f"Plus at least {mode.split(':')[1]} of these:"
+    def head(mode, total=None):
+        if mode.startswith("atleast:"):
+            return html.Span(["Plus ", html.B(f"at least {mode.split(':')[1]} of these {total}", className="ps-need"), ":"])
         return lead_txt[mode]
     W, L = win_st[0], loss_st[0]
     win_lbl = [html.Span("Win", className="ps-me")]
@@ -1367,7 +1369,7 @@ def _ps_block(kind, tid, teams, win_st, loss_st):
             body += _ps_numbered([win_lbl])
             body.append(html.Div([html.Span("2", className="ps-num"), html.Div([
                 html.Div([html.Span("Loss", className="ps-me"), html.Span(" • ", className="ps-dot"),
-                          html.Span(head(mode).replace("Plus ", "plus "), className="ps-dim")]),
+                          html.Span(head(mode, len(lines)), className="ps-dim")]),
                 *[html.Div([html.Span("– ", className="ps-dim")] + l, className="ps-sub") for l in lines]],
                 style={"flex": "1"})], className="ps-opt"))
     elif W == "clinched":
@@ -1383,7 +1385,7 @@ def _ps_block(kind, tid, teams, win_st, loss_st):
                                      className="ps-lead"))
             else:
                 body.append(html.Div([html.Span(res_lbl, className="ps-me"), html.Span(" • ", className="ps-dot"),
-                                      html.Span(head(mode), className="ps-dim")], className="ps-lead"))
+                                      html.Span(head(mode, len(lines)), className="ps-dim")], className="ps-lead"))
                 body += _ps_numbered(lines)
     return html.Div([html.Div([icon, title], className="ps-btitle")] + body, className="ps-block")
 
@@ -1437,7 +1439,8 @@ def _ps_miss_block(tid, teams, games, win_st, loss_st):
             head = "Plus any one of these:"
         else:
             lines = [_ps_ahead_line(it, teams) for it in items]
-            head = "Plus all of these:" if q == len(items) else f"Plus at least {q} of these:"
+            head = "Plus all of these:" if q == len(items) else \
+                html.Span(["Plus ", html.B(f"at least {q} of these {len(lines)}", className="ps-need"), ":"])
         if len(lines) == 1:
             body.append(html.Div([res, html.Span(" • ", className="ps-dot")] + lines[0], className="ps-lead"))
         else:
