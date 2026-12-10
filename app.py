@@ -172,6 +172,10 @@ app.index_string = """<!DOCTYPE html>
     .ps-ic-bye{background:#a3e635}
     .ps-ic-miss{background:#f87171;font-size:11px}
     .ps-miss{color:#f87171;font-weight:700}
+    .ps-ic-seed{background:#60a5fa;font-size:11px}
+    .ps-seedrow{display:flex;align-items:flex-start;gap:10px;margin:7px 0;font-size:13px}
+    .ps-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+    .ps-chip{border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
     .ps-need{color:#f2b93a;font-weight:800;background:#f2b93a1a;border-radius:4px;padding:0 5px}
     .ps-lead{font-size:13.5px;color:#cbd3df;margin:4px 0 8px}
     .ps-opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cbd3df;margin:7px 0}
@@ -1452,6 +1456,63 @@ def _ps_miss_block(tid, teams, games, win_st, loss_st):
 def _ps_badge(text, color):
     return html.Div(text, className="ps-status", style={"color": color, "borderColor": color + "66", "background": color + "14"})
 
+PS_SIMS, PS_SD = 20000, 25.0
+
+def _ps_seed_sim(teams, games):
+    """Simulate the final week many times. Each team scores Normal(season average, PS_SD).
+    Returns {team: {"win": {seed: count}, "loss": {...}, "n_win": int, "n_loss": int}}."""
+    import numpy as np
+    ids = list(teams)
+    ix = {t: i for i, t in enumerate(ids)}
+    played = max(1, max(t["w"] + t["l"] + t["t"] for t in teams.values()))
+    mean = np.array([teams[t]["pf"] / played for t in ids])
+    rng = np.random.default_rng(14)
+    sc = rng.normal(mean, PS_SD, size=(PS_SIMS, len(ids)))
+    wins = np.tile(np.array([teams[t]["w"] for t in ids], float), (PS_SIMS, 1))
+    won = np.zeros((PS_SIMS, len(ids)), bool)
+    for a, b in games:
+        ia, ib = ix[a], ix[b]
+        aw = sc[:, ia] > sc[:, ib]
+        won[:, ia] = aw; won[:, ib] = ~aw
+        wins[:, ia] += aw; wins[:, ib] += ~aw
+    final = np.array([teams[t]["pf"] for t in ids]) + sc
+    key = wins * 100000 + final                       # record first, then total points
+    order = np.argsort(-key, axis=1)
+    seed = np.empty_like(order)
+    rows = np.arange(PS_SIMS)[:, None]
+    seed[rows, order] = np.arange(1, len(ids) + 1)
+    out = {}
+    for t in ids:
+        i = ix[t]
+        d = {"win": {}, "loss": {}}
+        for lbl, mask in (("win", won[:, i]), ("loss", ~won[:, i])):
+            vals, cnt = np.unique(seed[mask, i], return_counts=True)
+            d[lbl] = {int(v): int(c) for v, c in zip(vals, cnt)}
+            d["n_" + lbl] = int(mask.sum())
+        out[t] = d
+    return out
+
+def _ps_seed_block(tid, teams, games, sim):
+    has_game = _ps_opp(tid, games) is not None
+    d = sim[tid]
+    rows = []
+    for lbl, key in (("Win", "win"), ("Loss", "loss")) if has_game else (("Final", "loss"),):
+        n = d["n_" + key] if has_game else d["n_win"] + d["n_loss"]
+        counts = d[key] if has_game else {s: d["win"].get(s, 0) + d["loss"].get(s, 0) for s in set(d["win"]) | set(d["loss"])}
+        if not n: continue
+        chips = []
+        for s in sorted(counts):
+            p = counts[s] / n * 100
+            color = ACCENT2 if s <= PS_SPOTS["bye"] else (GREEN if s <= PS_SPOTS["playoffs"] else RED)
+            label = f"#{s}" if s <= PS_SPOTS["playoffs"] else f"#{s} · out"
+            pct = "<1%" if p < 1 else f"{p:.0f}%"
+            chips.append(html.Span([html.B(label), f" {pct}"], className="ps-chip",
+                                   style={"color": color, "borderColor": color + "55", "background": color + "14"}))
+        rows.append(html.Div([html.Span(lbl, className="ps-me" if lbl != "Loss" else "ps-miss", style={"width": "42px"}),
+                              html.Div(chips, className="ps-chips")], className="ps-seedrow"))
+    return html.Div([html.Div([html.Span("#", className="ps-ic ps-ic-seed"), "PROJECTED SEED"], className="ps-btitle"), *rows],
+                    className="ps-block")
+
 def _ps_overall(win_st, loss_st):
     if win_st[0] == "clinched" and loss_st[0] == "clinched": return "clinched"
     if win_st[0] == "out" and loss_st[0] == "out": return "out"
@@ -1463,6 +1524,7 @@ def _ps_cards_cached(league, key):
     teams = _ps_standings(rosters)
     games = _ps_games(league)
     order = sorted(teams.values(), key=lambda t: (-t["w"], -t["pf"]))
+    sim = _ps_seed_sim(teams, games) if games else None
     cards = []
     for seed, t in enumerate(order, 1):
         tid = t["id"]
@@ -1501,7 +1563,8 @@ def _ps_cards_cached(league, key):
                                 if opp else [])], className="ps-rec"),
                 ]),
             ], className="ps-head"),
-            html.Div(blocks, className="ps-body"),
+            html.Div(blocks + ([_ps_seed_block(tid, teams, games, sim)] if sim and po != "out" else []),
+                     className="ps-body"),
         ], className="ps-card" + (" mine" if mine else "")))
     return cards, len(games)
 
@@ -1513,7 +1576,8 @@ def render_playoff_scenarios(league):
     cards, n_games = _ps_cards_cached(league, key)
     lname = "The League '26 · Sleeper" if league == "sleeper" else "ASU 26 · ESPN"
     note = (f"{lname} · top 6 make the playoffs, top 2 get a bye · ties broken by total points scored · "
-            f"{n_games} games left in the regular season") if n_games else \
+            f"{n_games} games left in the regular season · projected-seed odds simulate {PS_SIMS:,} final weeks "
+            f"(each team scores its season average ± {PS_SD:.0f} pts)") if n_games else \
            f"{lname} · no remaining regular-season matchups loaded — seeds are final."
     return html.Div([html.Div("Playoff Scenarios", className="ps-title"), html.Div(note, className="ps-note"), *cards])
 
