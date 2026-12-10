@@ -10,6 +10,7 @@ import pandas as pd
 import os
 import math
 import re
+import functools
 
 # ── INIT ──────────────────────────────────────────────────────────────────────
 app    = Dash(__name__, suppress_callback_exceptions=True, title="Fantasy Edge")
@@ -144,6 +145,42 @@ app.index_string = """<!DOCTYPE html>
     .coach-card.neg{border-top:3px solid #f87171}
     .coach-card.neu{border-top:3px solid #5b6478}
     .app-shell{max-width:1400px;margin:0 auto}
+    .ps-open-btn{background:#132821;border:1px solid #2dd4bf66;color:#2dd4bf;border-radius:8px;padding:9px 16px;
+      font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;margin-top:2px}
+    .ps-open-btn:hover{background:#18352c}
+    .ps-modal{background:#0b0f1a;border:1px solid #212a38;border-radius:16px;padding:22px 20px 26px;max-width:640px;
+      width:94%;max-height:88vh;overflow-y:auto;position:relative}
+    .ps-x{position:absolute;top:12px;left:16px;background:transparent;border:none;color:#8b95a7;font-size:1.9rem;
+      cursor:pointer;line-height:1}
+    .ps-title{text-align:center;font-size:1.45rem;font-weight:800;color:#e6ebf2;margin:2px 0 6px}
+    .ps-note{text-align:center;font-size:11.5px;color:#5b6478;margin-bottom:18px}
+    .ps-card{border:1px solid #232c40;border-radius:16px;margin-bottom:14px;overflow:hidden;background:#0d1220}
+    .ps-card.mine{border-color:#2dd4bf88}
+    .ps-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0a0e18}
+    .ps-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:#0a0e14;font-size:15px;flex-shrink:0}
+    .ps-name{font-size:17px;font-weight:800;color:#e6ebf2}
+    .ps-rec{font-size:12.5px;color:#8b95a7;margin-top:2px}
+    .ps-body{padding:6px 16px 14px;background:#11172a}
+    .ps-block{padding:8px 0 4px}
+    .ps-block + .ps-block{border-top:1px solid #1c2438;margin-top:6px}
+    .ps-btitle{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.09em;
+      color:#e6ebf2;margin:6px 0 8px}
+    .ps-ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:900;color:#0a0e14}
+    .ps-ic-po{background:#34d399}
+    .ps-ic-bye{background:#a3e635}
+    .ps-lead{font-size:13.5px;color:#cbd3df;margin:4px 0 8px}
+    .ps-opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cbd3df;margin:7px 0}
+    .ps-num{width:20px;height:20px;border:1.5px solid #5b6478;border-radius:50%;display:inline-flex;align-items:center;
+      justify-content:center;font-size:11px;color:#8b95a7;flex-shrink:0;margin-top:1px}
+    .ps-sub{margin-top:3px;color:#cbd3df}
+    .ps-me{color:#22d3ee;font-weight:700}
+    .ps-team{font-weight:700;color:#e6ebf2}
+    .ps-dot{color:#5b6478}
+    .ps-dim{color:#8b95a7}
+    .ps-status{display:inline-block;margin:10px 0 2px;font-size:12px;font-weight:800;letter-spacing:.08em;
+      border:1px solid;border-radius:8px;padding:6px 10px}
     .ros-team{background:#10151d;border:1px solid #212a38;border-radius:10px;margin-bottom:10px;overflow:hidden}
     .ros-team.mine{border-color:#2dd4bf88;box-shadow:inset 3px 0 0 #2dd4bf}
     .ros-team > summary{list-style:none;cursor:pointer;padding:14px 18px 14px 16px}
@@ -417,6 +454,7 @@ def load_2026():
 master, sos_2026, flock_live = load_2026()
 league_rosters = _read(os.path.join(DATA_DIR, "2026", "league_rosters.csv"))
 sleeper_rosters = _read(os.path.join(DATA_DIR, "2026", "sleeper_rosters.csv"))
+league_matchups = _read(os.path.join(DATA_DIR, "2026", "league_matchups.csv"))
 live_stats = _read(os.path.join(DATA_DIR, "2026", "live_player_stats.csv"))
 data_2025 = load_year(2025)
 data_2024 = load_year(2024)
@@ -652,6 +690,14 @@ app.layout = html.Div([
         ], style={"background": SURF, "border": f"1px solid {BORDER}", "borderRadius": "12px",
                    "padding": "28px", "maxWidth": "760px", "width": "92%", "maxHeight": "85vh",
                    "overflowY": "auto", "position": "relative"}),
+    ]),
+
+    # Playoff Scenarios modal (ESPN + Sleeper league tabs)
+    html.Div(id="ps-overlay", style={"display": "none"}, children=[
+        html.Div([
+            html.Button("×", id="ps-close", n_clicks=0, className="ps-x"),
+            html.Div(id="ps-body"),
+        ], className="ps-modal"),
     ]),
 
     # Draft Sim state — list of drafted player names, persists across tab/season switches
@@ -1154,17 +1200,271 @@ def render_league_rosters(league="espn"):
           ], className="ros-prow") for w in waivers],
     ], className="ros-col", style={"background": SURF, "border": f"1px solid {BORDER}", "borderRadius": "10px",
                                    "padding": "14px 16px"})
+    ps_btn = html.Button("Playoff Scenarios", id={"type": "ps-open", "league": league}, n_clicks=0, className="ps-open-btn")
     return html.Div([
-        sec("The League '26 · Sleeper" if league == "sleeper" else "ASU 26 · ESPN League",
+        html.Div([html.Div(sec("The League '26 · Sleeper" if league == "sleeper" else "ASU 26 · ESPN League",
             sub=(f"Rosters imported from {'Sleeper' if league == 'sleeper' else 'ESPN'} · teams ranked 1–{len(teams)} by your Live Rankings "
                  f"(best starting lineup: 1QB/2RB/2WR/1TE/{LEAGUE_CFG[league]['flex']}FLEX + bench depth) · "
                  "bar segments = each position group's share of team value, numbers = room rank · click a team to open it.")),
+                           style={"flex": "1", "minWidth": "0"}), ps_btn],
+                 style={"display": "flex", "justifyContent": "space-between", "alignItems": "flex-start", "gap": "16px"}),
         legend,
         html.Div([
             html.Div([_roster_team_row(i, t, max_v, len(teams)) for i, t in enumerate(teams, 1)], style={"flex": "1", "minWidth": "0"}),
             html.Div(waiver_col, style={"width": "290px", "flexShrink": "0"}),
         ], style={"display": "flex", "gap": "16px", "alignItems": "flex-start", "flexWrap": "wrap"}),
     ])
+
+# ── PLAYOFF SCENARIOS ─────────────────────────────────────────────────────────
+# Both leagues: top 6 make the playoffs, top 2 get a first-round bye. Seeding is by
+# record; ties are broken by total points scored. data/2026/league_matchups.csv holds
+# the remaining regular-season matchups (league, week, team_a, team_b).
+# For each team and each result of its own game, every other team is classed as
+# always ahead / never ahead / ahead only under some condition (its result and/or a
+# points tiebreak). A team gets in when few enough of those "threats" finish ahead
+# of it; the cards state that rule in plain language. The logic is exact for one
+# remaining week.
+PS_SPOTS = {"playoffs": 6, "bye": 2}
+
+def _ps_standings(rosters):
+    teams = {}
+    for r in rosters.drop_duplicates("team_id").to_dict("records"):
+        parts = [int(x) for x in str(r["record"]).split("-")]
+        teams[int(r["team_id"])] = {"id": int(r["team_id"]), "name": str(r["team_name"]), "owner": str(r["owner"]),
+                                    "w": parts[0], "l": parts[1], "t": parts[2] if len(parts) > 2 else 0,
+                                    "pf": float(r["points_for"])}
+    return teams
+
+def _ps_games(league):
+    if league_matchups.empty: return []
+    m = league_matchups[league_matchups["league"] == league]
+    if m.empty: return []
+    wk = int(m["week"].max())
+    return [(int(a), int(b)) for a, b in m[m["week"] == wk][["team_a", "team_b"]].itertuples(index=False)]
+
+def _ps_opp(tid, games):
+    return next((b if a == tid else a for a, b in games if tid in (a, b)), None)
+
+def _ps_result(tid, teams, games, spots, won):
+    """State of team `tid` for a cutoff of `spots` given its own result.
+    Returns ("clinched",) / ("out",) / ("need", m, items): hold off at least m of items."""
+    opp = _ps_opp(tid, games)
+    tw = teams[tid]["w"] + (1 if won else 0)
+    always, items = 0, []
+    for x, X in teams.items():
+        if x == tid: continue
+        lead = teams[tid]["pf"] - X["pf"]
+        if x == opp:
+            xw = X["w"] + (0 if won else 1)
+            if xw > tw: always += 1
+            elif xw == tw:
+                if won:            # X ties you even after losing to you: you must beat its points total
+                    if lead < 0: items.append({"x": x, "kind": "win_by", "lead": lead})
+                else:
+                    if lead <= 0: always += 1
+                    else: items.append({"x": x, "kind": "lose_by_lt", "lead": lead})
+            continue
+        def cls(xw):
+            return "always" if xw > tw else ("never" if xw < tw else "pf")
+        aw, al = cls(X["w"] + 1), cls(X["w"])
+        if aw == "always" and al == "always": always += 1
+        elif aw == "never" and al == "never": pass
+        elif aw == "always" and al == "never": items.append({"x": x, "kind": "loss", "lead": lead})
+        elif aw == "always" and al == "pf": items.append({"x": x, "kind": "loss_and_pf", "lead": lead})
+        elif aw == "pf" and al == "never": items.append({"x": x, "kind": "loss_or_pf", "lead": lead})
+        else: items.append({"x": x, "kind": "pf", "lead": lead})
+    k = spots - 1 - always               # how many threats may still finish ahead
+    if k < 0: return ("out",)
+    if len(items) <= k: return ("clinched",)
+    m = len(items) - k                    # threats you must hold off
+    if m == len(items):                   # all must be held off: two pure "loss" needs in one game can't both happen
+        pure = {i["x"] for i in items if i["kind"] in ("loss", "loss_and_pf")}
+        if any(a in pure and b in pure for a, b in games): return ("out",)
+    return ("need", m, sorted(items, key=lambda i: (-teams[i["x"]]["w"], -teams[i["x"]]["pf"])))
+
+def _ps_holds(item, tid, res, score, teams):
+    """Evaluator used by the self-test: is `item` held off for these results/scores?"""
+    x = item["x"]; lead = item["lead"]
+    final = lambda t: teams[t]["pf"] + score[t]
+    if item["kind"] == "loss": return not res[x]
+    if item["kind"] == "loss_and_pf": return (not res[x]) and final(tid) > final(x)
+    if item["kind"] == "loss_or_pf": return (not res[x]) or final(tid) > final(x)
+    return final(tid) > final(x)
+
+def _ps_fmt(x): return f"{x:,.2f}"
+
+def _ps_pf_atom(item, teams):
+    nm, lead = teams[item["x"]]["name"], item["lead"]
+    if item["kind"] == "win_by": return [("me", f"Win by {_ps_fmt(-lead + 0.01)}+")]
+    if item["kind"] == "lose_by_lt": return [("me", f"Lose by less than {_ps_fmt(lead)}")]
+    if lead > 0: return [("txt", "Stay ahead of "), ("team", nm, ""), ("txt", f" in total points (lead: {_ps_fmt(lead)})")]
+    return [("txt", "Outscore "), ("team", nm, ""), ("txt", f" by {_ps_fmt(-lead + 0.01)}+ this week")]
+
+def _ps_item_opts(item, teams):
+    """Ways to hold off one threat, as a list of alternatives (each a list of atom groups)."""
+    nm = teams[item["x"]]["name"]
+    loss = [("team", nm, " loss")]
+    kind = item["kind"]
+    if kind == "loss": return [[loss]]
+    if kind == "loss_and_pf": return [[loss, _ps_pf_atom(item, teams)]]
+    if kind == "loss_or_pf": return [[loss], [_ps_pf_atom(item, teams)]]
+    return [[_ps_pf_atom(item, teams)]]
+
+def _ps_span(part):
+    kind = part[0]
+    if kind == "me": return html.Span(part[1], className="ps-me")
+    if kind == "team": return html.Span([html.Span(part[1], className="ps-team"), part[2]])
+    return html.Span(part[1])
+
+def _ps_line(groups):
+    kids = []
+    for gi, g in enumerate(groups):
+        if gi: kids.append(html.Span(" • ", className="ps-dot"))
+        kids += [_ps_span(p) for p in g]
+    return kids
+
+def _ps_hold_line(item, teams):
+    """One threat as a single line: every way of holding it off, joined with 'or'."""
+    alts = _ps_item_opts(item, teams)
+    kids = []
+    for ai, alt in enumerate(alts):
+        if ai: kids.append(html.Span(" or ", className="ps-dim"))
+        kids += _ps_line(alt)
+    return kids
+
+def _ps_numbered(lines):
+    return [html.Div([html.Span(str(n), className="ps-num"), html.Div(l, style={"flex": "1"})], className="ps-opt")
+            for n, l in enumerate(lines, 1)]
+
+def _ps_need_lines(state, teams):
+    """Render a ("need", m, items) state as (lead_text, numbered option lines)."""
+    _, m, items = state
+    if m == 1:      # hold off any one threat → every way of doing so is its own option
+        return "any", [alt_line for it in items for alt_line in (_ps_line(a) for a in _ps_item_opts(it, teams))]
+    if m == len(items):
+        return "all", [_ps_hold_line(it, teams) for it in items]
+    return f"atleast:{m}", [_ps_hold_line(it, teams) for it in items]
+
+def _ps_block(kind, tid, teams, win_st, loss_st):
+    title = "CLINCHES PLAYOFFS WITH" if kind == "playoffs" else "CLINCHES A 1ST-ROUND BYE WITH"
+    icon = html.Span("✓", className="ps-ic ps-ic-po") if kind == "playoffs" else html.Span("»", className="ps-ic ps-ic-bye")
+    body = []
+    lead_txt = {"any": "Plus any one of these:", "all": "Plus all of these:"}
+    def head(mode):
+        if mode.startswith("atleast:"): return f"Plus at least {mode.split(':')[1]} of these:"
+        return lead_txt[mode]
+    W, L = win_st[0], loss_st[0]
+    win_lbl = [html.Span("Win", className="ps-me")]
+    if W == "clinched" and L == "need":
+        mode, lines = _ps_need_lines(loss_st, teams)
+        if mode == "any":
+            body.append(html.Div("Any one of these:", className="ps-dim ps-lead"))
+            body += _ps_numbered([win_lbl] + lines)
+        else:
+            body.append(html.Div("Any one of these:", className="ps-dim ps-lead"))
+            body += _ps_numbered([win_lbl])
+            body.append(html.Div([html.Span("2", className="ps-num"), html.Div([
+                html.Div([html.Span("Loss", className="ps-me"), html.Span(" • ", className="ps-dot"),
+                          html.Span(head(mode).replace("Plus ", "plus "), className="ps-dim")]),
+                *[html.Div([html.Span("– ", className="ps-dim")] + l, className="ps-sub") for l in lines]],
+                style={"flex": "1"})], className="ps-opt"))
+    elif W == "clinched":
+        body.append(html.Div(win_lbl, className="ps-lead"))
+    elif W == "need":
+        for res_lbl, st in (("Win", win_st), ("Loss", loss_st)):
+            if st[0] == "out": continue
+            if st[0] == "clinched":
+                body.append(html.Div([html.Span(res_lbl, className="ps-me")], className="ps-lead")); continue
+            mode, lines = _ps_need_lines(st, teams)
+            if len(lines) == 1:
+                body.append(html.Div([html.Span(res_lbl, className="ps-me"), html.Span(" • ", className="ps-dot")] + lines[0],
+                                     className="ps-lead"))
+            else:
+                body.append(html.Div([html.Span(res_lbl, className="ps-me"), html.Span(" • ", className="ps-dot"),
+                                      html.Span(head(mode), className="ps-dim")], className="ps-lead"))
+                body += _ps_numbered(lines)
+    return html.Div([html.Div([icon, title], className="ps-btitle")] + body, className="ps-block")
+
+def _ps_badge(text, color):
+    return html.Div(text, className="ps-status", style={"color": color, "borderColor": color + "66", "background": color + "14"})
+
+def _ps_overall(win_st, loss_st):
+    if win_st[0] == "clinched" and loss_st[0] == "clinched": return "clinched"
+    if win_st[0] == "out" and loss_st[0] == "out": return "out"
+    return "alive"
+
+@functools.lru_cache(maxsize=4)
+def _ps_cards_cached(league, key):
+    rosters = sleeper_rosters if league == "sleeper" else league_rosters
+    teams = _ps_standings(rosters)
+    games = _ps_games(league)
+    order = sorted(teams.values(), key=lambda t: (-t["w"], -t["pf"]))
+    cards = []
+    for seed, t in enumerate(order, 1):
+        tid = t["id"]
+        opp = _ps_opp(tid, games)
+        st = {}
+        for kind, spots in PS_SPOTS.items():
+            if opp is None:      # no game left: both "results" are the same
+                s = _ps_result(tid, teams, games, spots, False); st[kind] = (s, s)
+            else:
+                st[kind] = (_ps_result(tid, teams, games, spots, True), _ps_result(tid, teams, games, spots, False))
+        po, bye = _ps_overall(*st["playoffs"]), _ps_overall(*st["bye"])
+        blocks = []
+        if bye == "clinched":
+            blocks.append(_ps_badge("CLINCHED A 1ST-ROUND BYE", ACCENT2))
+        elif po == "out":
+            blocks.append(_ps_badge("ELIMINATED FROM PLAYOFF CONTENTION", RED))
+        else:
+            if po == "clinched": blocks.append(_ps_badge("CLINCHED A PLAYOFF SPOT", GREEN))
+            if bye == "alive": blocks.append(_ps_block("bye", tid, teams, *st["bye"]))
+            if po == "alive": blocks.append(_ps_block("playoffs", tid, teams, *st["playoffs"]))
+        mine = t["owner"] in MY_OWNERS
+        initials = "".join(w[0] for w in t["name"].split()[:2]).upper() or "?"
+        hue = (tid * 47) % 360
+        cards.append(html.Div([
+            html.Div([
+                html.Div(initials, className="ps-avatar", style={"background": f"hsl({hue},65%,62%)"}),
+                html.Div([
+                    html.Div([t["name"], html.Span("YOU", className="ros-you") if mine else None], className="ps-name"),
+                    html.Div([f"{t['w']}-{t['l']}" + (f"-{t['t']}" if t["t"] else ""),
+                              html.Span(" • ", className="ps-dot"), f"Seed {seed}",
+                              html.Span(" • ", className="ps-dot"), f"{_ps_fmt(t['pf'])} PF",
+                              *([html.Span(" • ", className="ps-dot"), "vs ", html.Span(teams[opp]["name"], className="ps-team")]
+                                if opp else [])], className="ps-rec"),
+                ]),
+            ], className="ps-head"),
+            html.Div(blocks, className="ps-body"),
+        ], className="ps-card" + (" mine" if mine else "")))
+    return cards, len(games)
+
+def render_playoff_scenarios(league):
+    rosters = sleeper_rosters if league == "sleeper" else league_rosters
+    if rosters.empty: return empty_msg("No league data loaded yet.")
+    key = hash((len(rosters), str(rosters["record"].tolist()), str(rosters["points_for"].tolist()),
+                str(league_matchups.values.tolist())))
+    cards, n_games = _ps_cards_cached(league, key)
+    lname = "The League '26 · Sleeper" if league == "sleeper" else "ASU 26 · ESPN"
+    note = (f"{lname} · top 6 make the playoffs, top 2 get a bye · ties broken by total points scored · "
+            f"{n_games} games left in the regular season") if n_games else \
+           f"{lname} · no remaining regular-season matchups loaded — seeds are final."
+    return html.Div([html.Div("Playoff Scenarios", className="ps-title"), html.Div(note, className="ps-note"), *cards])
+
+@app.callback(
+    Output("ps-overlay", "style"),
+    Output("ps-body", "children"),
+    Input({"type": "ps-open", "league": ALL}, "n_clicks"),
+    Input("ps-close", "n_clicks"),
+    prevent_initial_call=True,
+)
+def toggle_playoff_scenarios(_opens, _close):
+    hidden = {"display": "none"}
+    trig = ctx.triggered_id
+    if not isinstance(trig, dict) or not (ctx.triggered and ctx.triggered[0]["value"]):
+        return hidden, []
+    visible = {"position": "fixed", "inset": 0, "background": "rgba(0,0,0,0.65)", "zIndex": 1000,
+               "display": "flex", "alignItems": "center", "justifyContent": "center"}
+    return visible, render_playoff_scenarios(trig["league"])
 
 @app.callback(Output("c2026", "children"), Input("t2026", "value"),
               Input("rankings26-pos", "data"), Input("liverankings26-pos", "data"))

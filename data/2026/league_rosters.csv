@@ -1,201 +1,202 @@
 team_id,team_name,owner,record,points_for,points_against,player,position,lineup_slot
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Zay Flowers,WR,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Rome Odunze,WR,FLEX
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Christian Watson,WR,WR
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Vikings D/ST,DST,D/ST
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Will Reichard,K,K
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Tee Higgins,WR,WR
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Javonte Williams,RB,RB
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Harold Fannin Jr.,TE,TE
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Joe Burrow,QB,QB
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Bhayshul Tuten,RB,RB
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Antonio Williams,WR,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,A.J. Brown,WR,IR
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Chris Rodriguez Jr.,RB,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,49ers D/ST,DST,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Josh Cameron,WR,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Braelon Allen,RB,Bench
-1,Club Going Up On Odunze,Dylan Lee,7-5,1655.0,1396.08,Kyle Monangai,RB,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Jaxon Smith-Njigba,WR,WR
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Chris Olave,WR,WR
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Tyler Warren,TE,TE
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Kenny Gainwell,RB,RB
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Brandon Aubrey,K,K
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,J.K. Dobbins,RB,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Texans D/ST,DST,D/ST
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Mark Andrews,TE,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Keenan Allen,WR,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Dylan Sampson,RB,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Browns D/ST,DST,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Ryan Flournoy,WR,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Justice Hill,RB,Bench
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Kyren Williams,RB,RB
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Nico Collins,WR,FLEX
-2,OSU Fan Club,Logan Tincher,6-6,1324.54,1373.5,Jordan Love,QB,QB
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Ja'Marr Chase,WR,WR
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Breece Hall,RB,RB
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Kyle Pitts Sr.,TE,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Jakobi Meyers,WR,FLEX
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Isaiah Likely,TE,TE
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Brock Purdy,QB,QB
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Isiah Pacheco,RB,IR
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Ollie Gordon II,RB,RB
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Courtland Sutton,WR,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Tyler Allgeier,RB,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Germie Bernard,WR,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Jalen Coker,WR,WR
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Omar Cooper Jr.,WR,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Chris Boswell,K,K
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,MarShawn Lloyd,RB,Bench
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Lions D/ST,DST,D/ST
-3,Better Call Hall,Beam griffith,6-6,1288.36,1422.58,Will Shipley,RB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Amon-Ra St. Brown,WR,WR
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Ashton Jeanty,RB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Travis Etienne Jr.,RB,RB
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Luther Burden III,WR,WR
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Caleb Williams,QB,QB
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Seahawks D/ST,DST,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Jordyn Tyson,WR,FLEX
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Malik Washington,WR,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Bryce Young,QB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Cam Little,K,K
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Chig Okonkwo,TE,TE
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Emmett Johnson,RB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Mike Washington Jr.,RB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,D'Andre Swift,RB,RB
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Kaleb Johnson,RB,Bench
-4,Watson Massage Parlor,Cole Owens,10-2,1464.6,1290.1,Bengals D/ST,DST,D/ST
-5,city rich,richard rayl,3-9,1253.44,1505.44,Jonathan Taylor,RB,RB
-5,city rich,richard rayl,3-9,1253.44,1505.44,Colston Loveland,TE,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,Michael Wilson,WR,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,RJ Harvey,RB,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,Jalen McMillan,WR,IR
-5,city rich,richard rayl,3-9,1253.44,1505.44,Patriots D/ST,DST,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,Dalton Schultz,TE,TE
-5,city rich,richard rayl,3-9,1253.44,1505.44,Derrick Henry,RB,RB
-5,city rich,richard rayl,3-9,1253.44,1505.44,DJ Moore,WR,WR
-5,city rich,richard rayl,3-9,1253.44,1505.44,Jayden Daniels,QB,QB
-5,city rich,richard rayl,3-9,1253.44,1505.44,C.J. Stroud,QB,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,Saquon Barkley,RB,FLEX
-5,city rich,richard rayl,3-9,1253.44,1505.44,Adonai Mitchell,WR,Bench
-5,city rich,richard rayl,3-9,1253.44,1505.44,KC Concepcion,WR,WR
-5,city rich,richard rayl,3-9,1253.44,1505.44,Evan McPherson,K,K
-5,city rich,richard rayl,3-9,1253.44,1505.44,Chargers D/ST,DST,D/ST
-5,city rich,richard rayl,3-9,1253.44,1505.44,Treylon Burks,WR,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Christian McCaffrey,RB,RB
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,T.J. Hockenson,TE,TE
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Tyler Shough,QB,QB
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Steelers D/ST,DST,D/ST
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Kaelon Black,RB,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Spencer Shrader,K,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Drake London,WR,WR
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Malik Nabers,WR,WR
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Fernando Mendoza,QB,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Denzel Boston,WR,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Kenneth Walker III,RB,RB
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Jameson Williams,WR,FLEX
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Xavier Hutchinson,WR,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Jacory Croskey-Merritt,RB,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Samaje Perine,RB,Bench
-6,We Getting Shough Tonight,Mitsu Navarro,6-6,1461.98,1456.26,Cairo Santos,K,K
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Bijan Robinson,RB,RB
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,George Pickens,WR,WR
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Mike Evans,WR,WR
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Tony Pollard,RB,FLEX
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Stefon Diggs,WR,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Tank Dell,WR,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Ravens D/ST,DST,D/ST
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Pat Freiermuth,TE,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,George Kittle,TE,TE
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Jalen Hurts,QB,IR
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,James Cook III,RB,RB
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Kirk Cousins,QB,QB
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Caleb Douglas,WR,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Tyler Bass,K,K
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Mack Hollins,WR,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Brandon Aiyuk,WR,Bench
-7,Stop it Hurts,david sanchez,7-5,1465.2,1396.52,Deshaun Watson,QB,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Cam Skattebo,RB,FLEX
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Rico Dowdle,RB,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Trevor Lawrence,QB,QB
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Dallas Goedert,TE,TE
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Broncos D/ST,DST,D/ST
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Hunter Henry,TE,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Andy Borregales,K,K
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Drake Maye,QB,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Tre Tucker,WR,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Rhamondre Stevenson,RB,RB
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Davante Adams,WR,IR
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Jordan Mason,RB,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,DeMario Douglas,WR,WR
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Emeka Egbuka,WR,WR
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Josh Jacobs,RB,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Deebo Samuel Sr.,WR,Bench
-8,No Pitty for the Griddy,Anuj Gandhi,3-9,1164.88,1381.7,Blake Corum,RB,RB
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Puka Nacua,WR,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Brock Bowers,TE,TE
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Garrett Wilson,WR,WR
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Lamar Jackson,QB,IR
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Jadarian Price,RB,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Jaylen Warren,RB,RB
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Michael Pittman Jr.,WR,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Chuba Hubbard,RB,RB
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Matthew Golden,WR,WR
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Jordan Addison,WR,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Dalton Kincaid,TE,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Bo Nix,QB,QB
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Alvin Kamara,RB,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Jake Bates,K,K
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Chiefs D/ST,DST,D/ST
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,J.J. McCarthy,QB,Bench
-9,The Two Bowers,Gabriel .,6-6,1439.64,1448.62,Konata Mumpfield,WR,FLEX
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Chase Brown,RB,RB
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Omarion Hampton,RB,RB
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,DeVonta Smith,WR,WR
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Ladd McConkey,WR,WR
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Parker Washington,WR,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Josh Downs,WR,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Zach Charbonnet,RB,FLEX
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Ka'imi Fairbairn,K,K
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Devaughn Vele,WR,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Makai Lemon,WR,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Jaguars D/ST,DST,D/ST
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Tucker Kraft,TE,TE
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Patrick Mahomes,QB,QB
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Jeremiyah Love,RB,IR
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Brenton Strange,TE,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Travis Kelce,TE,Bench
-10,Osama Bin Hampton,Micah Allen,3-9,1265.98,1447.9,Brian Thomas Jr.,WR,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Jahmyr Gibbs,RB,RB
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Trey McBride,TE,TE
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Jaylen Waddle,WR,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Matthew Stafford,QB,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Jason Myers,K,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Khalil Shakir,WR,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Jonah Coleman,RB,RB
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,DK Metcalf,WR,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Bears D/ST,DST,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Justin Jefferson,WR,WR
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Giants D/ST,DST,D/ST
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Dominic Zvada,K,K
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Austin Ekeler,RB,Bench
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Carnell Tate,WR,WR
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Quinshon Judkins,RB,FLEX
-11,My Ball Zach Ertz,Aiden Raboy,9-3,1611.12,1385.22,Josh Allen,QB,QB
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,CeeDee Lamb,WR,WR
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Bucky Irving,RB,RB
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,David Montgomery,RB,FLEX
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Dak Prescott,QB,QB
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Sam LaPorta,TE,TE
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Wan'Dale Robinson,WR,IR
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Woody Marks,RB,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Jared Goff,QB,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Chase McLaughlin,K,K
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Aaron Jones Sr.,RB,RB
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Rashee Rice,WR,WR
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Tetairoa McMillan,WR,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Buccaneers D/ST,DST,D/ST
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Michael Mayer,TE,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Commanders D/ST,DST,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Jason Sanders,K,Bench
-12,30 Dak Attack,Andy Valle,6-6,1453.7,1344.52,Chimere Dike,WR,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Zay Flowers,WR,WR
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Rome Odunze,WR,FLEX
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Christian Watson,WR,WR
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Vikings D/ST,DST,D/ST
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Will Reichard,K,K
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Tee Higgins,WR,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Javonte Williams,RB,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Harold Fannin Jr.,TE,TE
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Joe Burrow,QB,QB
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Bhayshul Tuten,RB,RB
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Chris Rodriguez Jr.,RB,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,49ers D/ST,DST,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Tyrone Tracy Jr.,RB,IR
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Braelon Allen,RB,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Kyle Monangai,RB,RB
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Emanuel Wilson,RB,Bench
+1,Club Going Up On Odunze,Dylan Lee,7-6,1759.84,1570.96,Sione Vaki,RB,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Jaxon Smith-Njigba,WR,WR
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Chris Olave,WR,WR
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Tyler Warren,TE,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Kenny Gainwell,RB,IR
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Brandon Aubrey,K,K
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,J.K. Dobbins,RB,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Texans D/ST,DST,D/ST
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Keenan Allen,WR,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Dylan Sampson,RB,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Ryan Flournoy,WR,Bench
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Justice Hill,RB,RB
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Kyren Williams,RB,RB
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Nico Collins,WR,FLEX
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Jordan Love,QB,QB
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,AJ Barner,TE,TE
+2,OSU Fan Club,Logan Tincher,6-7,1397.1,1448.5,Andre Szmyt,K,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Ja'Marr Chase,WR,WR
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Breece Hall,RB,RB
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Kyle Pitts Sr.,TE,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Jakobi Meyers,WR,FLEX
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Isaiah Likely,TE,TE
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Brock Purdy,QB,QB
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Isiah Pacheco,RB,IR
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Ollie Gordon II,RB,RB
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Courtland Sutton,WR,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Tyler Allgeier,RB,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Germie Bernard,WR,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Jalen Coker,WR,WR
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Omar Cooper Jr.,WR,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Chris Boswell,K,K
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Lions D/ST,DST,D/ST
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Will Shipley,RB,Bench
+3,Better Call Hall,Beam griffith,7-6,1429.28,1521.08,Cam Ward,QB,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Amon-Ra St. Brown,WR,WR
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Ashton Jeanty,RB,RB
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Travis Etienne Jr.,RB,FLEX
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Luther Burden III,WR,WR
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Caleb Williams,QB,QB
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Seahawks D/ST,DST,D/ST
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Jordyn Tyson,WR,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Bryce Young,QB,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Cam Little,K,K
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Chig Okonkwo,TE,TE
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Emmett Johnson,RB,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Mike Washington Jr.,RB,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,D'Andre Swift,RB,RB
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Audric Estime,RB,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Xavier Hutchinson,WR,Bench
+4,Watson Massage Parlor,Cole Owens,10-3,1538.26,1404.52,Brenton Strange,TE,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,Jonathan Taylor,RB,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,Colston Loveland,TE,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,Michael Wilson,WR,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,RJ Harvey,RB,IR
+5,city rich,richard rayl,4-9,1328.44,1578.0,Dalton Schultz,TE,TE
+5,city rich,richard rayl,4-9,1328.44,1578.0,Derrick Henry,RB,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,DJ Moore,WR,WR
+5,city rich,richard rayl,4-9,1328.44,1578.0,Jayden Daniels,QB,QB
+5,city rich,richard rayl,4-9,1328.44,1578.0,C.J. Stroud,QB,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,Saquon Barkley,RB,FLEX
+5,city rich,richard rayl,4-9,1328.44,1578.0,Adonai Mitchell,WR,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,KC Concepcion,WR,WR
+5,city rich,richard rayl,4-9,1328.44,1578.0,Evan McPherson,K,K
+5,city rich,richard rayl,4-9,1328.44,1578.0,Chargers D/ST,DST,D/ST
+5,city rich,richard rayl,4-9,1328.44,1578.0,Treylon Burks,WR,Bench
+5,city rich,richard rayl,4-9,1328.44,1578.0,Devin Singletary,RB,RB
+5,city rich,richard rayl,4-9,1328.44,1578.0,Austin Ekeler,RB,RB
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Christian McCaffrey,RB,RB
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,T.J. Hockenson,TE,TE
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Steelers D/ST,DST,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Kaelon Black,RB,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Spencer Shrader,K,K
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Drake London,WR,WR
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Malik Nabers,WR,WR
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Fernando Mendoza,QB,QB
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Denzel Boston,WR,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Kenneth Walker III,RB,RB
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Jameson Williams,WR,FLEX
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Jacory Croskey-Merritt,RB,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Samaje Perine,RB,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Tyler Shough,QB,IR
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Pat Bryant,WR,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Shedeur Sanders,QB,Bench
+6,We Getting Shough Tonight,Mitsu Navarro,7-6,1571.76,1565.98,Eagles D/ST,DST,D/ST
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Bijan Robinson,RB,RB
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,George Pickens,WR,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Mike Evans,WR,WR
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Tony Pollard,RB,FLEX
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Stefon Diggs,WR,WR
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Tank Dell,WR,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Pat Freiermuth,TE,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,George Kittle,TE,TE
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Jalen Hurts,QB,IR
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,James Cook III,RB,RB
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Kirk Cousins,QB,QB
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Caleb Douglas,WR,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Tyler Bass,K,K
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Brandon Aiyuk,WR,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Packers D/ST,DST,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Joe Milton III,QB,Bench
+7,Stop it Hurts,david sanchez,7-6,1562.7,1507.98,Browns D/ST,DST,D/ST
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Cam Skattebo,RB,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Rico Dowdle,RB,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Trevor Lawrence,QB,QB
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Dallas Goedert,TE,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Broncos D/ST,DST,D/ST
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Hunter Henry,TE,TE
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Andy Borregales,K,K
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Drake Maye,QB,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Tre Tucker,WR,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Rhamondre Stevenson,RB,RB
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Davante Adams,WR,IR
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Jordan Mason,RB,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,DeMario Douglas,WR,WR
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Emeka Egbuka,WR,WR
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Josh Jacobs,RB,FLEX
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Deebo Samuel Sr.,WR,Bench
+8,No Pitty for the Griddy,Anuj Gandhi,4-9,1276.34,1479.2,Blake Corum,RB,RB
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Puka Nacua,WR,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Brock Bowers,TE,TE
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Garrett Wilson,WR,WR
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Lamar Jackson,QB,IR
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Jadarian Price,RB,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Jaylen Warren,RB,RB
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Michael Pittman Jr.,WR,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Chuba Hubbard,RB,RB
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Matthew Golden,WR,WR
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Jordan Addison,WR,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Dalton Kincaid,TE,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Bo Nix,QB,QB
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Alvin Kamara,RB,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Jake Bates,K,K
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Chiefs D/ST,DST,D/ST
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,J.J. McCarthy,QB,Bench
+9,The Two Bowers,Gabriel .,7-6,1554.06,1522.28,Konata Mumpfield,WR,FLEX
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Chase Brown,RB,RB
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Omarion Hampton,RB,FLEX
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,DeVonta Smith,WR,WR
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Ladd McConkey,WR,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Parker Washington,WR,WR
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Josh Downs,WR,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Zach Charbonnet,RB,RB
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Ka'imi Fairbairn,K,K
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Devaughn Vele,WR,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Makai Lemon,WR,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Jaguars D/ST,DST,D/ST
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Tucker Kraft,TE,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Patrick Mahomes,QB,QB
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Brian Thomas Jr.,WR,Bench
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,Travis Kelce,TE,TE
+10,Osama Bin Hampton,Micah Allen,3-10,1364.48,1588.82,DK Metcalf,WR,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Jahmyr Gibbs,RB,RB
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Trey McBride,TE,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Jaylen Waddle,WR,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Matthew Stafford,QB,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Jason Myers,K,K
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Khalil Shakir,WR,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Jonah Coleman,RB,RB
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Bears D/ST,DST,D/ST
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Justin Jefferson,WR,WR
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Carnell Tate,WR,WR
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Quinshon Judkins,RB,FLEX
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Josh Allen,QB,QB
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Malachi Fields,WR,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Marvin Harrison Jr.,WR,Bench
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Jeremiyah Love,RB,IR
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Cade Otton,TE,TE
+11,My Ball Zach Ertz,Aiden Raboy,10-3,1786.0,1490.06,Harrison Wallace III,WR,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,CeeDee Lamb,WR,WR
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Bucky Irving,RB,RB
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,David Montgomery,RB,FLEX
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Dak Prescott,QB,QB
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Sam LaPorta,TE,TE
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Wan'Dale Robinson,WR,IR
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Woody Marks,RB,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Jared Goff,QB,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Chase McLaughlin,K,K
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Aaron Jones Sr.,RB,RB
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Rashee Rice,WR,WR
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Tetairoa McMillan,WR,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Buccaneers D/ST,DST,D/ST
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Michael Mayer,TE,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Commanders D/ST,DST,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Jason Sanders,K,Bench
+12,30 Dak Attack,Andy Valle,6-7,1563.42,1454.3,Chimere Dike,WR,Bench
