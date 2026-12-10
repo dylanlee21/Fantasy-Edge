@@ -170,6 +170,8 @@ app.index_string = """<!DOCTYPE html>
       font-size:12px;font-weight:900;color:#0a0e14}
     .ps-ic-po{background:#34d399}
     .ps-ic-bye{background:#a3e635}
+    .ps-ic-miss{background:#f87171;font-size:11px}
+    .ps-miss{color:#f87171;font-weight:700}
     .ps-lead{font-size:13.5px;color:#cbd3df;margin:4px 0 8px}
     .ps-opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cbd3df;margin:7px 0}
     .ps-num{width:20px;height:20px;border:1.5px solid #5b6478;border-radius:50%;display:inline-flex;align-items:center;
@@ -1385,6 +1387,65 @@ def _ps_block(kind, tid, teams, win_st, loss_st):
                 body += _ps_numbered(lines)
     return html.Div([html.Div([icon, title], className="ps-btitle")] + body, className="ps-block")
 
+def _ps_ahead_opts(item, teams):
+    """Ways a threat finishes ahead of you (the opposite of holding it off), as alternatives."""
+    nm, lead, kind = teams[item["x"]]["name"], item["lead"], item["kind"]
+    win = [("team", nm, " win")]
+    if lead > 0: passes = [("team", nm, ""), ("txt", f" outscores you by {_ps_fmt(lead + 0.01)}+ this week")]
+    else: passes = [("txt", "Fail to outscore "), ("team", nm, ""), ("txt", f" by {_ps_fmt(-lead + 0.01)}+ this week")]
+    if kind == "win_by": return [[[("me", f"Win by less than {_ps_fmt(-lead + 0.01)}")]]]
+    if kind == "lose_by_lt": return [[[("me", f"Lose by {_ps_fmt(lead)}+")]]]
+    if kind == "loss": return [[win]]
+    if kind == "loss_and_pf": return [[win], [passes]]
+    if kind == "loss_or_pf": return [[win, passes]]
+    return [[passes]]
+
+def _ps_ahead_line(item, teams):
+    kids = []
+    for ai, alt in enumerate(_ps_ahead_opts(item, teams)):
+        if ai: kids.append(html.Span(" or ", className="ps-dim"))
+        kids += _ps_line(alt)
+    return kids
+
+def _ps_miss_need(state, games):
+    """For a ("need", m, items) state: how many threats must finish ahead for you to miss, or None if impossible."""
+    _, m, items = state
+    q = len(items) - m + 1
+    if q == len(items):   # every threat must finish ahead: two pure "win" needs in one game can't both happen
+        pure = {i["x"] for i in items if i["kind"] in ("loss", "loss_or_pf")}   # these all need the team to win
+        if any(a in pure and b in pure for a, b in games): return None
+    return q
+
+def _ps_miss_block(tid, teams, games, win_st, loss_st):
+    icon = html.Span("✕", className="ps-ic ps-ic-miss")
+    rows = []          # (result label, state)
+    for lbl, st in (("Loss", loss_st), ("Win", win_st)):
+        if st[0] == "out": rows.append((lbl, None, None))
+        elif st[0] == "need":
+            q = _ps_miss_need(st, games)
+            if q is not None: rows.append((lbl, st, q))
+    if not rows: return None
+    body = []
+    if len(rows) > 1: body.append(html.Div("Any one of these:", className="ps-dim ps-lead"))
+    for lbl, st, q in rows:
+        res = html.Span(lbl, className="ps-miss")
+        if st is None:
+            body.append(html.Div([res], className="ps-lead")); continue
+        items = st[2]
+        if q == 1:
+            lines = [_ps_line(a) for it in items for a in _ps_ahead_opts(it, teams)]
+            head = "Plus any one of these:"
+        else:
+            lines = [_ps_ahead_line(it, teams) for it in items]
+            head = "Plus all of these:" if q == len(items) else f"Plus at least {q} of these:"
+        if len(lines) == 1:
+            body.append(html.Div([res, html.Span(" • ", className="ps-dot")] + lines[0], className="ps-lead"))
+        else:
+            body.append(html.Div([res, html.Span(" • ", className="ps-dot"), html.Span(head, className="ps-dim")],
+                                 className="ps-lead"))
+            body += _ps_numbered(lines)
+    return html.Div([html.Div([icon, "MISSES PLAYOFFS WITH"], className="ps-btitle")] + body, className="ps-block")
+
 def _ps_badge(text, color):
     return html.Div(text, className="ps-status", style={"color": color, "borderColor": color + "66", "background": color + "14"})
 
@@ -1418,7 +1479,10 @@ def _ps_cards_cached(league, key):
         else:
             if po == "clinched": blocks.append(_ps_badge("CLINCHED A PLAYOFF SPOT", GREEN))
             if bye == "alive": blocks.append(_ps_block("bye", tid, teams, *st["bye"]))
-            if po == "alive": blocks.append(_ps_block("playoffs", tid, teams, *st["playoffs"]))
+            if po == "alive":
+                blocks.append(_ps_block("playoffs", tid, teams, *st["playoffs"]))
+                miss = _ps_miss_block(tid, teams, games, *st["playoffs"])
+                if miss is not None: blocks.append(miss)
         mine = t["owner"] in MY_OWNERS
         initials = "".join(w[0] for w in t["name"].split()[:2]).upper() or "?"
         hue = (tid * 47) % 360
