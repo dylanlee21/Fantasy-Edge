@@ -145,6 +145,30 @@ app.index_string = """<!DOCTYPE html>
     .coach-card.neg{border-top:3px solid #f87171}
     .coach-card.neu{border-top:3px solid #5b6478}
     .app-shell{max-width:1400px;margin:0 auto}
+    .sosg{max-width:1180px}
+    .sosg-row{display:grid;grid-template-columns:34px 70px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;margin-bottom:5px}
+    .sosg-head{border-bottom:2px solid #f87171;padding-bottom:4px;margin-bottom:8px}
+    .sosg-h{font-size:12px;font-weight:800;letter-spacing:.06em;color:#8b95a7;text-align:center}
+    .sosg-head .sosg-team{text-align:left}
+    .sosg-wk{color:#f87171}
+    .sosg-rk{font-family:'JetBrains Mono',monospace;font-weight:800;font-style:italic;color:#8b95a7;font-size:13px;
+      display:flex;align-items:center;justify-content:center}
+    .sosg-team{font-weight:800;font-style:italic;color:#e6ebf2;font-size:14px;display:flex;align-items:center}
+    .sosg-cell{position:relative;height:42px;border-radius:4px;box-shadow:inset 0 0 0 1px #0000001f}
+    .sosg-raw{position:absolute;top:3px;left:6px;font-size:11px;font-weight:800;color:#1a1d22;font-family:'JetBrains Mono',monospace}
+    .sosg-adj{position:absolute;bottom:3px;right:6px;font-size:11px;font-weight:800;color:#1a1d22;font-family:'JetBrains Mono',monospace}
+    .sosg-opp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;
+      font-size:14px;color:#14181f;letter-spacing:.03em}
+    .sosg-pos{display:flex;gap:8px;margin:4px 0 14px}
+    .sosg-pos label{background:#141a24;border:1px solid #212a38;color:#8b95a7;border-radius:8px;padding:7px 16px;
+      font-size:12.5px;font-weight:700;cursor:pointer}
+    .sosg-pos label:has(input:checked){background:#132821;border-color:#2dd4bf66;color:#2dd4bf}
+    .sosg-lgd{display:flex;align-items:center;gap:10px;margin-bottom:10px;max-width:760px}
+    .sosg-bar{flex:1;height:8px;border-radius:4px}
+    .sosg-lgd-l,.sosg-lgd-r{font-size:10.5px;font-weight:800;color:#8b95a7;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+    .sosg-demo{width:150px;flex-shrink:0}
+    .sosg-key{font-size:12px;color:#8b95a7}
+    .sosg-key b{color:#e6ebf2}
     .ps-open-btn{background:#132821;border:1px solid #2dd4bf66;color:#2dd4bf;border-radius:8px;padding:9px 16px;
       font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;margin-top:2px}
     .ps-open-btn:hover{background:#18352c}
@@ -465,6 +489,7 @@ league_rosters = _read(os.path.join(DATA_DIR, "2026", "league_rosters.csv"))
 sleeper_rosters = _read(os.path.join(DATA_DIR, "2026", "sleeper_rosters.csv"))
 league_matchups = _read(os.path.join(DATA_DIR, "2026", "league_matchups.csv"))
 league_projections = _read(os.path.join(DATA_DIR, "2026", "league_projections.csv"))
+sos_playoffs = _read(os.path.join(DATA_DIR, "2026", "sos_playoffs.csv"))
 live_stats = _read(os.path.join(DATA_DIR, "2026", "live_player_stats.csv"))
 data_2025 = load_year(2025)
 data_2024 = load_year(2024)
@@ -1684,7 +1709,7 @@ def render_2026(tab, rankings26_pos, liverankings26_pos):
         ])
 
     if tab == "sos26":
-        if sos_2026.empty: return empty_msg()
+        if sos_playoffs.empty: return empty_msg()
         return render_sos26()
 
     if tab == "draft":
@@ -2128,30 +2153,76 @@ def toggle_player_modal(grid_clicks, live_clicks, close_click, season_str):
     return visible, _render_player_profile(row.iloc[0], df, pos, season_str)
 
 # ── SOS 2026 ──────────────────────────────────────────────────────────────────
-def render_sos26():
-    """Team strength-of-schedule ranks by position (FullTime Fantasy / FFToolbox, remaining games).
-    1 = easiest schedule for that position, 32 = hardest."""
-    cols = [c for c in ["QB", "RB", "WR", "TE", "K", "DEF"] if c in sos_2026.columns]
-    records = sos_2026[["team"] + cols].rename(columns={"team": "Team"}).to_dict("records")
-    defs = [{"field": "Team", "headerName": "Team", "pinned": "left", "width": 100, "minWidth": 100, "flex": 0,
-             "sortable": True, "cellStyle": {"fontWeight": "700", "fontFamily": FONT_MONO, "color": TEXT}}]
-    for c in cols:
-        d = {"field": c, "headerName": c, "sortable": True, "resizable": True, "flex": 1, "minWidth": 90,
-             "type": "numericColumn", "cellStyle": heat_style_avg(16.5, 15.5, invert=True)}
-        if c == "WR": d["sort"] = "asc"
-        defs.append(d)
-    legend = html.Div([
-        html.Span("1 · Easiest", style={"color": GREEN, "fontWeight": "700"}),
-        html.Span(" → ", style={"color": TFAINT}),
-        html.Span("Hardest · 32", style={"color": RED, "fontWeight": "700"}),
-    ], style={"fontSize": "12px", "marginBottom": "12px"})
+# ── SOS 2026 · PLAYOFF MATCHUP GRID (Weeks 15–17) ─────────────────────────────
+# data/2026/sos_playoffs.csv, from FantasyPoints' Weeks 15–17 matchup grids (@KyleM_FF):
+# position, sort_rank (their order: combined ease Wks 15–17), team, week, opponent,
+# raw_fpg (fantasy points per game the opponent allows to the position) and
+# adj_fpg (schedule-adjusted points allowed vs. an average defense).
+# Each cell is split diagonally: top-left colored by raw FPG, bottom-right by schedule-adjusted FPG.
+SOS_STOPS = [(0.0, (214, 86, 70)), (0.33, (233, 145, 76)), (0.6, (234, 199, 90)), (1.0, (76, 182, 112))]
+
+def _sos_color(t):
+    t = max(0.0, min(1.0, t))
+    for (t0, c0), (t1, c1) in zip(SOS_STOPS, SOS_STOPS[1:]):
+        if t <= t1:
+            f = (t - t0) / (t1 - t0) if t1 > t0 else 0
+            return "#%02x%02x%02x" % tuple(round(a + (b - a) * f) for a, b in zip(c0, c1))
+    return "#%02x%02x%02x" % SOS_STOPS[-1][1]
+
+def _sos_cell(r, lo, hi, amax):
+    raw_c = _sos_color((r["raw_fpg"] - lo) / (hi - lo) if hi > lo else 0.5)
+    adj_c = _sos_color(0.5 + r["adj_fpg"] / (2 * amax) if amax else 0.5)
+    adj = f"{r['adj_fpg']:+.1f}" if abs(r["adj_fpg"]) >= 0.05 else "-0.0" if r["adj_fpg"] < 0 else "+0.0"
     return html.Div([
-        sec("2026 Strength of Schedule",
-            sub="Team schedule rank by position for the remaining games · #1 = opponents allow the most fantasy points "
-                "to that position (easiest) · #32 = hardest · click a column to sort."),
+        html.Span(f"{r['raw_fpg']:.1f}", className="sosg-raw"),
+        html.Span(r["opponent"], className="sosg-opp"),
+        html.Span(adj, className="sosg-adj"),
+    ], className="sosg-cell",
+       style={"background": f"linear-gradient(to bottom right, {raw_c} 0%, {raw_c} 40%, {adj_c} 60%, {adj_c} 100%)"})
+
+def render_sos26_grid(pos):
+    d = sos_playoffs[sos_playoffs["position"] == pos]
+    if d.empty: return empty_msg("No playoff matchup grid loaded for " + pos)
+    defs = d.drop_duplicates("opponent")
+    lo, hi = float(defs["raw_fpg"].min()), float(defs["raw_fpg"].max())
+    amax = float(defs["adj_fpg"].abs().max())
+    weeks = sorted(d["week"].unique())
+    head = html.Div([html.Div("", className="sosg-rk"), html.Div("TEAM", className="sosg-team sosg-h")] +
+                    [html.Div(f"WK {w}", className="sosg-h sosg-wk") for w in weeks], className="sosg-row sosg-head")
+    rows = []
+    for rk, g in d.sort_values(["sort_rank", "week"]).groupby("sort_rank", sort=True):
+        g = g.sort_values("week")
+        team = g["team"].iloc[0]
+        rows.append(html.Div([html.Div(str(rk), className="sosg-rk"), html.Div(team, className="sosg-team")] +
+                             [_sos_cell(r, lo, hi, amax) for r in g.to_dict("records")], className="sosg-row"))
+    return html.Div([head, *rows], className="sosg")
+
+def render_sos26():
+    legend = html.Div([
+        html.Div([html.Span("Schedule got harder", className="sosg-lgd-l"),
+                  html.Div(className="sosg-bar", style={"background": "linear-gradient(90deg," + ",".join(
+                      f"{_sos_color(t)} {t * 100:.0f}%" for t, _ in SOS_STOPS) + ")"}),
+                  html.Span("Schedule got easier", className="sosg-lgd-r")], className="sosg-lgd"),
+        html.Div([html.Div([html.Span("14.0", className="sosg-raw"), html.Span("OPP", className="sosg-opp"),
+                            html.Span("+1.5", className="sosg-adj")], className="sosg-cell sosg-demo",
+                           style={"background": f"linear-gradient(to bottom right, {_sos_color(.45)} 40%, {_sos_color(.85)} 60%)"}),
+                  html.Span(["▲ top-left = ", html.B("raw FPG allowed"), " to the position (colored vs. all 32 defenses) · ",
+                             "▼ bottom-right = ", html.B("schedule-adjusted FPG allowed"), " (+ = allows more than its schedule suggests)"],
+                            className="sosg-key")], style={"display": "flex", "alignItems": "center", "gap": "12px"}),
+    ], style={"marginBottom": "14px"})
+    return html.Div([
+        sec("2026 Playoff SOS · Weeks 15–17",
+            sub="Fantasy playoff matchups by position · teams sorted by combined matchup ease for Weeks 15–17 "
+                "(FantasyPoints grid, @KyleM_FF) · #1 = easiest playoff schedule."),
+        dcc.RadioItems(id="sos26-pos", options=[{"label": p, "value": p} for p in ("QB", "RB", "WR", "TE")], value="QB",
+                       inline=True, className="sosg-pos", inputStyle={"display": "none"}),
         legend,
-        make_grid("s26-a", records, defs, 1132),
+        html.Div(id="sos26-grid", children=render_sos26_grid("QB")),
     ])
+
+@app.callback(Output("sos26-grid", "children"), Input("sos26-pos", "value"), prevent_initial_call=True)
+def _sos26_pos(pos):
+    return render_sos26_grid(pos or "QB")
 
 # ── SOS HISTORICAL ────────────────────────────────────────────────────────────
 @app.callback(Output("sos-h-c", "children"), Input("sos-h-pos", "value"), Input("season", "value"))
