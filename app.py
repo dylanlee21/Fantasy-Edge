@@ -199,6 +199,14 @@ app.index_string = """<!DOCTYPE html>
     .ps-ic-seed{background:#60a5fa;font-size:11px}
     .ps-projline{font-size:12px;color:#8b95a7;margin:6px 0 8px}
     .ps-projline b{color:#e6ebf2}
+    .ps-pl{margin-top:8px}
+    .ps-pl-sum{cursor:pointer;font-size:12px;color:#60a5fa;font-weight:700}
+    .ps-pl-row{display:grid;grid-template-columns:30px minmax(0,1fr) 40px 82px 40px 44px;gap:5px;font-size:12px;padding-right:6px;
+      color:#cbd3df;padding:3px 0;border-bottom:1px solid #1a2134;align-items:center}
+    .ps-pl-head{color:#5b6478;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+    .ps-pl-pos{font-weight:800;font-size:11px}
+    .ps-pl-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ps-pl-num{text-align:right;font-family:'JetBrains Mono',monospace}
     .ps-seedrow{display:flex;align-items:flex-start;gap:10px;margin:7px 0;font-size:13px}
     .ps-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
     .ps-chip{border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
@@ -490,6 +498,8 @@ sleeper_rosters = _read(os.path.join(DATA_DIR, "2026", "sleeper_rosters.csv"))
 league_matchups = _read(os.path.join(DATA_DIR, "2026", "league_matchups.csv"))
 league_projections = _read(os.path.join(DATA_DIR, "2026", "league_projections.csv"))
 sos_playoffs = _read(os.path.join(DATA_DIR, "2026", "sos_playoffs.csv"))
+player_projections = _read(os.path.join(DATA_DIR, "2026", "player_projections.csv"))
+player_proj_priors = _read(os.path.join(DATA_DIR, "2026", "player_proj_priors.csv"))
 live_stats = _read(os.path.join(DATA_DIR, "2026", "live_player_stats.csv"))
 data_2025 = load_year(2025)
 data_2024 = load_year(2024)
@@ -1484,7 +1494,7 @@ def _ps_miss_block(tid, teams, games, win_st, loss_st):
 def _ps_badge(text, color):
     return html.Div(text, className="ps-status", style={"color": color, "borderColor": color + "66", "background": color + "14"})
 
-PS_SIMS, PS_SD, PS_PRIOR_GAMES = 20000, 25.0, 6
+PS_SIMS, PS_SD, PS_PRIOR_GAMES, PS_PLAYER_PRIOR = 20000, 25.0, 6, 8
 
 def _ps_score_model(league, teams, cur_week):
     """Per-team scoring model for the final week, from data/2026/league_projections.csv.
@@ -1513,6 +1523,45 @@ def _ps_score_model(league, teams, cur_week):
         proj = float(pr.iloc[0])
         out[t] = {"proj": proj, "bias": float(bias), "sd": float(np.sqrt(var)), "mean": proj + float(bias), "n": n,
                   "raw_bias": float(r.mean()) if n else 0.0}
+    return out
+
+def _ps_player_model(league, teams, cur_week):
+    """Player-level scoring model for the final week (preferred when player data is loaded).
+    data/2026/player_projections.csv = this week's starters with their projection and season residuals
+    (residual r = actual − projected, every week the player was rostered in the league and projected > 0).
+    For each starter i (k = PS_PLAYER_PRIOR games of the position's league-wide average):
+      b_i  = (n_i·mean(r_i) + k·mean_pos(r)) / (n_i + k)
+      σ²_i = (n_i·var(r_i) + k·var_pos(r)) / (n_i + k)
+      starters projected 0 (bye / out) contribute 0 ± 0
+    Team: mean = Σ(proj_i + b_i);  sd = c·√Σσ²_i, where c calibrates for correlated players
+    (c = √(observed team residual variance / Σ positional variance) over all past team-weeks)."""
+    import math
+    if player_projections.empty or player_proj_priors.empty: return None
+    d = player_projections[(player_projections["league"] == league) & (player_projections["week"] == cur_week)]
+    pri = player_proj_priors[player_proj_priors["league"] == league]
+    if d.empty or pri.empty: return None
+    P = {r["position"]: r for r in pri.to_dict("records")}
+    cal = float(pri["team_sd_calibration"].iloc[0])
+    k = PS_PLAYER_PRIOR
+    out = {}
+    for t in teams:
+        rows = d[d["team_id"] == t].to_dict("records")
+        if not rows: return None
+        players, mean, var, proj_sum, adj_sum = [], 0.0, 0.0, 0.0, 0.0
+        for r in rows:
+            pp = P.get(r["position"], {"mean_resid": 0.0, "var_resid": float(pri["var_resid"].mean())})
+            n, proj = int(r["games"]), float(r["projected"])
+            if proj <= 0:
+                b, v = 0.0, 0.0
+            else:
+                pv = float(r["var_resid"]) if n > 1 else float(pp["var_resid"])
+                b = (n * float(r["mean_resid"]) + k * float(pp["mean_resid"])) / (n + k)
+                v = (n * pv + k * float(pp["var_resid"])) / (n + k)
+            players.append({"name": r["player"], "pos": r["position"], "proj": proj, "n": n,
+                            "raw": float(r["mean_resid"]), "adj": b, "sd": math.sqrt(v)})
+            proj_sum += proj; adj_sum += b; mean += proj + b; var += v
+        out[t] = {"proj": proj_sum, "bias": adj_sum, "raw_bias": adj_sum, "mean": mean, "sd": cal * math.sqrt(var),
+                  "n": len(rows), "players": players, "level": "player"}
     return out
 
 def _ps_seed_sim(teams, games, model):
@@ -1569,14 +1618,35 @@ def _ps_seed_block(tid, teams, games, sim, model):
         rows.append(html.Div([html.Span(lbl, className="ps-me" if lbl != "Loss" else "ps-miss", style={"width": "42px"}),
                               html.Div(chips, className="ps-chips")], className="ps-seedrow"))
     m = model[tid]
+    starters = None
     if m["proj"] is not None:
         b = m["raw_bias"]
+        lbl = "starters vs projection " if m.get("level") == "player" else "season vs projection "
         info = html.Div([
             "This week's projection ", html.B(_ps_fmt(m["proj"])), html.Span(" • ", className="ps-dot"),
-            "season vs projection ", html.B(f"{b:+.1f}/wk", style={"color": GREEN if b >= 0 else RED}),
+            lbl, html.B(f"{b:+.1f}", style={"color": GREEN if b >= 0 else RED}),
             html.Span(" • ", className="ps-dot"), "simulated ", html.B(f"{m['mean']:.1f} ± {m['sd']:.1f}"),
             *([html.Span(" • ", className="ps-dot"), "win chance ", html.B(f"{d['p_win'] * 100:.0f}%")] if has_game else []),
         ], className="ps-projline")
+        if m.get("players"):
+            prow = lambda p: html.Div([
+                html.Span(p["pos"], className="ps-pl-pos", style={"color": POS_C.get(p["pos"], POS_C.get("DST", TDIM))}),
+                html.Span(p["name"], className="ps-pl-name"),
+                html.Span(f"{p['proj']:.1f}", className="ps-pl-num"),
+                html.Span(("bye/out" if p["proj"] <= 0 else f"{p['raw']:+.1f} ({p['n']}g)"), className="ps-pl-num ps-pl-wide",
+                          style={"color": TFAINT if p["proj"] <= 0 else (GREEN if p["raw"] >= 0 else RED)}),
+                html.Span("—" if p["proj"] <= 0 else f"{p['adj']:+.1f}", className="ps-pl-num",
+                          style={"color": TFAINT if p["proj"] <= 0 else (GREEN if p["adj"] >= 0 else RED)}),
+                html.Span("—" if p["proj"] <= 0 else f"±{p['sd']:.1f}", className="ps-pl-num"),
+            ], className="ps-pl-row")
+            starters = html.Details([
+                html.Summary("Starters breakdown", className="ps-pl-sum"),
+                html.Div([html.Span("", className="ps-pl-pos"), html.Span("Player", className="ps-pl-name"),
+                          html.Span("Proj", className="ps-pl-num"), html.Span("Avg vs proj", className="ps-pl-num ps-pl-wide"),
+                          html.Span("Used", className="ps-pl-num"), html.Span("±", className="ps-pl-num")],
+                         className="ps-pl-row ps-pl-head"),
+                *[prow(p) for p in sorted(m["players"], key=lambda p: -p["proj"])],
+            ], className="ps-pl")
     else:
         info = html.Div(f"Season average {m['mean']:.1f} ± {m['sd']:.0f} (no projections loaded)", className="ps-projline")
     overall = []
@@ -1588,7 +1658,7 @@ def _ps_seed_block(tid, teams, games, sim, model):
                              html.Span(" • ", className="ps-dot"), "bye ", html.B(f"{p_bye:.0f}%" if p_bye >= 1 or p_bye == 0 else "<1%")],
                             className="ps-projline")]
     return html.Div([html.Div([html.Span("#", className="ps-ic ps-ic-seed"), "PROJECTED SEED"], className="ps-btitle"),
-                     info, *rows, *overall], className="ps-block")
+                     info, *rows, *overall, *([starters] if starters is not None else [])], className="ps-block")
 
 def _ps_overall(win_st, loss_st):
     if win_st[0] == "clinched" and loss_st[0] == "clinched": return "clinched"
@@ -1602,7 +1672,7 @@ def _ps_cards_cached(league, key):
     games = _ps_games(league)
     order = sorted(teams.values(), key=lambda t: (-t["w"], -t["pf"]))
     cur_week = int(league_matchups[league_matchups["league"] == league]["week"].max()) if games else None
-    model = _ps_score_model(league, teams, cur_week) if games else None
+    model = (_ps_player_model(league, teams, cur_week) or _ps_score_model(league, teams, cur_week)) if games else None
     sim = _ps_seed_sim(teams, games, model) if games else None
     cards = []
     for seed, t in enumerate(order, 1):
@@ -1651,12 +1721,14 @@ def render_playoff_scenarios(league):
     rosters = sleeper_rosters if league == "sleeper" else league_rosters
     if rosters.empty: return empty_msg("No league data loaded yet.")
     key = hash((len(rosters), str(rosters["record"].tolist()), str(rosters["points_for"].tolist()),
-                str(league_matchups.values.tolist()), str(league_projections.values.tolist())))
+                str(league_matchups.values.tolist()), str(league_projections.values.tolist()),
+                str(player_projections.values.tolist())))
     cards, n_games = _ps_cards_cached(league, key)
     lname = "The League '26 · Sleeper" if league == "sleeper" else "ASU 26 · ESPN"
     note = (f"{lname} · top 6 make the playoffs, top 2 get a bye · ties broken by total points scored · "
             f"{n_games} games left in the regular season · seed odds simulate {PS_SIMS:,} final weeks from each "
-            f"team's projection for its current starters, adjusted by how it has scored vs. its projections this season") if n_games else \
+            f"team's current starters: each player's projection, adjusted by how that player has scored vs. projection "
+            f"this season") if n_games else \
            f"{lname} · no remaining regular-season matchups loaded — seeds are final."
     return html.Div([html.Div("Playoff Scenarios", className="ps-title"), html.Div(note, className="ps-note"), *cards])
 

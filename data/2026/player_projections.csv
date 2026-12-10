@@ -1,0 +1,209 @@
+league,week,team_id,player,position,projected,games,mean_resid,var_resid
+espn,14,6,Christian McCaffrey,RB,18.68,12,2.202,66.75
+espn,14,6,T.J. Hockenson,TE,11.58,11,1.071,48.37
+espn,14,6,Spencer Shrader,K,10.13,9,-0.014,56.46
+espn,14,6,Drake London,WR,13.45,12,-0.703,56.89
+espn,14,6,Malik Nabers,WR,13.8,12,-1.121,87.28
+espn,14,6,Fernando Mendoza,QB,18.0,3,1.883,35.25
+espn,14,6,Kenneth Walker III,RB,21.98,9,4.188,88.0
+espn,14,6,Jameson Williams,WR,13.76,12,0.874,60.82
+espn,14,6,Eagles D/ST,DST,5.04,5,-3.617,9.72
+espn,14,4,Amon-Ra St. Brown,WR,20.25,12,0.002,55.77
+espn,14,4,Ashton Jeanty,RB,16.45,12,-0.971,64.15
+espn,14,4,Travis Etienne Jr.,RB,12.34,7,-2.288,6.73
+espn,14,4,Luther Burden III,WR,12.58,12,0.251,48.38
+espn,14,4,Caleb Williams,QB,18.78,9,2.174,90.6
+espn,14,4,Seahawks D/ST,DST,8.06,12,2.379,19.46
+espn,14,4,Cam Little,K,10.41,11,1.061,25.43
+espn,14,4,Chig Okonkwo,TE,8.41,7,-2.23,8.24
+espn,14,4,D'Andre Swift,RB,15.25,12,1.539,116.45
+espn,14,5,Dalton Schultz,TE,5.29,10,-2.299,11.74
+espn,14,5,DJ Moore,WR,12.09,10,-1.566,68.17
+espn,14,5,Jayden Daniels,QB,17.77,10,-3.997,86.85
+espn,14,5,Saquon Barkley,RB,13.31,10,-5.098,64.05
+espn,14,5,KC Concepcion,WR,11.67,12,0.717,44.75
+espn,14,5,Evan McPherson,K,7.39,5,-1.072,5.32
+espn,14,5,Chargers D/ST,DST,5.32,6,-1.749,41.23
+espn,14,5,Devin Singletary,RB,2.39,2,-4.49,16.42
+espn,14,5,Austin Ekeler,RB,7.5,3,-2.077,6.97
+espn,14,12,Bucky Irving,RB,20.22,12,2.501,76.6
+espn,14,12,Sam LaPorta,TE,11.11,12,-0.931,42.85
+espn,14,12,Woody Marks,RB,10.23,11,-1.411,12.3
+espn,14,12,Jared Goff,QB,20.68,12,0.949,51.26
+espn,14,12,Chase McLaughlin,K,8.41,12,0.585,30.82
+espn,14,12,Aaron Jones Sr.,RB,10.72,12,-0.457,19.0
+espn,14,12,Rashee Rice,WR,10.38,10,-2.711,31.71
+espn,14,12,Tetairoa McMillan,WR,14.77,12,0.819,114.48
+espn,14,12,Buccaneers D/ST,DST,6.18,8,3.281,112.96
+espn,14,8,Trevor Lawrence,QB,15.29,12,-1.118,46.19
+espn,14,8,Broncos D/ST,DST,5.74,12,1.445,16.93
+espn,14,8,Hunter Henry,TE,7.06,12,0.134,25.35
+espn,14,8,Andy Borregales,K,7.04,11,-0.493,16.45
+espn,14,8,Rhamondre Stevenson,RB,16.49,12,1.052,124.81
+espn,14,8,DeMario Douglas,WR,8.28,6,-0.505,41.34
+espn,14,8,Emeka Egbuka,WR,11.74,10,-0.372,39.7
+espn,14,8,Josh Jacobs,RB,15.56,4,-0.854,128.65
+espn,14,8,Blake Corum,RB,17.2,12,2.587,39.39
+espn,14,9,Brock Bowers,TE,15.71,8,1.922,88.15
+espn,14,9,Garrett Wilson,WR,13.01,11,-1.399,50.59
+espn,14,9,Jaylen Warren,RB,12.92,12,-0.863,62.8
+espn,14,9,Chuba Hubbard,RB,22.54,12,5.5,88.6
+espn,14,9,Matthew Golden,WR,16.61,12,2.777,61.6
+espn,14,9,Bo Nix,QB,16.91,12,-1.961,62.13
+espn,14,9,Jake Bates,K,11.08,12,0.059,14.67
+espn,14,9,Chiefs D/ST,DST,5.34,11,0.469,28.15
+espn,14,9,Konata Mumpfield,WR,9.19,3,-1.416,14.76
+espn,14,1,Zay Flowers,WR,14.12,11,1.241,92.85
+espn,14,1,Christian Watson,WR,14.34,12,3.951,106.13
+espn,14,1,Vikings D/ST,DST,7.55,10,4.835,41.25
+espn,14,1,Will Reichard,K,10.05,10,0.34,49.38
+espn,14,1,Tee Higgins,WR,13.3,10,4.02,96.7
+espn,14,1,Harold Fannin Jr.,TE,10.78,12,1.353,62.55
+espn,14,1,Joe Burrow,QB,18.57,12,3.794,60.72
+espn,14,1,Bhayshul Tuten,RB,13.41,10,1.936,59.47
+espn,14,1,Kyle Monangai,RB,9.95,7,3.255,94.5
+espn,14,2,Jaxon Smith-Njigba,WR,19.81,12,3.494,140.94
+espn,14,2,Chris Olave,WR,14.01,12,0.033,57.4
+espn,14,2,Brandon Aubrey,K,0.0,13,-1.293,23.62
+espn,14,2,Texans D/ST,DST,5.41,12,-0.848,36.15
+espn,14,2,Justice Hill,RB,10.33,1,5.105,0.0
+espn,14,2,Kyren Williams,RB,12.18,12,-1.347,109.57
+espn,14,2,Nico Collins,WR,14.02,10,-0.068,80.61
+espn,14,2,Jordan Love,QB,15.74,8,3.578,69.38
+espn,14,2,AJ Barner,TE,8.55,1,7.108,0.0
+espn,14,3,Ja'Marr Chase,WR,20.37,12,-2.079,151.81
+espn,14,3,Breece Hall,RB,12.64,7,-1.158,39.8
+espn,14,3,Jakobi Meyers,WR,9.53,12,-0.585,26.55
+espn,14,3,Isaiah Likely,TE,11.29,12,2.997,123.24
+espn,14,3,Brock Purdy,QB,19.99,11,3.474,39.07
+espn,14,3,Ollie Gordon II,RB,13.84,9,-0.756,45.52
+espn,14,3,Jalen Coker,WR,11.08,11,-0.567,152.78
+espn,14,3,Chris Boswell,K,8.73,6,-0.878,8.57
+espn,14,3,Lions D/ST,DST,5.44,4,-0.483,19.54
+espn,14,7,Bijan Robinson,RB,17.99,12,-0.591,108.23
+espn,14,7,Mike Evans,WR,14.42,9,1.349,55.89
+espn,14,7,Tony Pollard,RB,16.99,12,0.858,101.3
+espn,14,7,Stefon Diggs,WR,10.54,11,0.974,40.45
+espn,14,7,George Kittle,TE,13.44,12,1.085,35.47
+espn,14,7,James Cook III,RB,17.5,12,0.511,16.59
+espn,14,7,Kirk Cousins,QB,15.88,9,0.708,39.3
+espn,14,7,Tyler Bass,K,10.07,5,0.858,24.88
+espn,14,7,Browns D/ST,DST,7.14,7,1.765,9.83
+espn,14,10,Chase Brown,RB,12.36,12,-3.024,53.27
+espn,14,10,Omarion Hampton,RB,15.88,12,-2.153,38.36
+espn,14,10,DeVonta Smith,WR,17.87,7,4.969,160.16
+espn,14,10,Parker Washington,WR,14.42,10,1.452,98.92
+espn,14,10,Zach Charbonnet,RB,17.49,5,-0.384,39.46
+espn,14,10,Ka'imi Fairbairn,K,10.09,12,0.773,26.82
+espn,14,10,Jaguars D/ST,DST,6.81,11,0.218,43.24
+espn,14,10,Patrick Mahomes,QB,17.31,12,0.979,77.07
+espn,14,10,Travis Kelce,TE,10.89,12,1.303,53.04
+espn,14,11,Jahmyr Gibbs,RB,29.87,12,4.19,142.2
+espn,14,11,Jason Myers,K,9.03,12,-0.964,33.13
+espn,14,11,Jonah Coleman,RB,16.53,8,5.19,42.34
+espn,14,11,Bears D/ST,DST,8.24,4,4.875,74.35
+espn,14,11,Justin Jefferson,WR,19.81,11,-2.08,120.11
+espn,14,11,Carnell Tate,WR,15.11,10,2.37,80.54
+espn,14,11,Quinshon Judkins,RB,14.46,11,-1.483,42.66
+espn,14,11,Josh Allen,QB,19.26,12,-0.177,109.75
+espn,14,11,Cade Otton,TE,7.65,0,0.0,0.0
+sleeper,14,1,Bo Nix,QB,15.36,6,-4.071,48.38
+sleeper,14,1,Brock Bowers,TE,18.13,8,2.579,78.85
+sleeper,14,1,Trey Smack,K,6.82,3,-1.513,27.21
+sleeper,14,1,Mike Evans,WR,14.59,9,0.043,52.64
+sleeper,14,1,D'Andre Swift,RB,14.27,12,0.845,121.37
+sleeper,14,1,Amon-Ra St. Brown,WR,20.7,12,-0.405,65.56
+sleeper,14,1,James Cook III,RB,16.92,12,1.044,17.62
+sleeper,14,1,Parker Washington,WR,13.33,10,1.17,100.65
+sleeper,14,1,Zach Charbonnet,RB,15.55,5,0.9,29.02
+sleeper,14,1,Minnesota Vikings,DEF,8.36,9,1.966,43.13
+sleeper,14,2,Dalton Kincaid,TE,9.28,11,-0.438,56.45
+sleeper,14,2,Devaughn Vele,WR,7.48,11,1.336,26.73
+sleeper,14,2,Tetairoa McMillan,WR,14.93,12,1.059,110.11
+sleeper,14,2,Ashton Jeanty,RB,15.55,12,1.481,57.95
+sleeper,14,2,Jason Myers,K,6.83,12,0.939,31.69
+sleeper,14,2,Jonathan Taylor,RB,15.93,12,-1.21,76.55
+sleeper,14,2,Jaylen Warren,RB,11.16,12,-1.102,57.45
+sleeper,14,2,Jordan Mason,RB,9.79,8,-1.989,15.78
+sleeper,14,2,C.J. Stroud,QB,19.76,6,3.536,70.37
+sleeper,14,2,Denver Broncos,DEF,7.85,12,0.522,25.11
+sleeper,14,3,Sam LaPorta,TE,12.19,12,-2.109,46.82
+sleeper,14,3,Cam Skattebo,RB,8.15,10,-2.422,80.58
+sleeper,14,3,Luther Burden III,WR,13.82,12,-0.062,57.55
+sleeper,14,3,Josh Allen,QB,20.42,12,-0.04,109.42
+sleeper,14,3,DK Metcalf,WR,8.79,12,-1.261,39.32
+sleeper,14,3,Tony Pollard,RB,16.37,12,2.256,82.53
+sleeper,14,3,Evan McPherson,K,6.73,12,1.739,20.65
+sleeper,14,3,Christian Watson,WR,16.1,12,2.419,104.36
+sleeper,14,3,Bijan Robinson,RB,19.34,12,-2.147,109.79
+sleeper,14,3,New Orleans Saints,DEF,5.76,5,-0.848,9.74
+sleeper,14,4,Bucky Irving,RB,19.19,12,2.524,61.39
+sleeper,14,4,Blake Corum,RB,13.95,9,4.122,50.81
+sleeper,14,4,Will Reichard,K,6.8,8,1.424,31.55
+sleeper,14,4,Carnell Tate,WR,15.06,9,3.092,79.42
+sleeper,14,4,Mike Gesicki,TE,7.62,3,-0.719,17.9
+sleeper,14,4,Joe Burrow,QB,19.32,12,3.239,73.51
+sleeper,14,4,Justin Jefferson,WR,18.18,11,-1.055,117.69
+sleeper,14,4,Ja'Marr Chase,WR,17.29,11,1.375,153.93
+sleeper,14,4,Jahmyr Gibbs,RB,26.23,12,4.296,144.51
+sleeper,14,4,Tampa Bay Buccaneers,DEF,6.38,3,-0.057,51.79
+sleeper,14,5,KC Concepcion Jr.,WR,10.92,11,1.18,42.45
+sleeper,14,5,Jonah Coleman,RB,13.7,4,4.459,82.91
+sleeper,14,5,Deebo Samuel Sr.,WR,8.95,7,3.34,63.59
+sleeper,14,5,Trevor Lawrence,QB,17.85,12,-0.451,43.17
+sleeper,14,5,DeVonta Smith,WR,14.98,7,5.194,161.61
+sleeper,14,5,Isaiah Likely,TE,12.05,12,2.958,125.91
+sleeper,14,5,Garrett Wilson,WR,13.82,11,-2.515,58.65
+sleeper,14,5,Breece Hall,RB,11.39,7,-0.664,35.07
+sleeper,14,5,Cameron Dicker,K,6.35,6,0.05,31.44
+sleeper,14,5,Los Angeles Rams,DEF,5.61,12,0.46,24.98
+sleeper,14,6,Emeka Egbuka,WR,10.49,10,0.743,35.86
+sleeper,14,6,Ka'imi Fairbairn,K,7.12,9,2.55,23.33
+sleeper,14,6,Christian McCaffrey,RB,18.98,12,2.325,64.54
+sleeper,14,6,George Kittle,TE,13.55,12,1.279,38.22
+sleeper,14,6,Saquon Barkley,RB,12.98,9,-3.705,72.29
+sleeper,14,6,DJ Moore,WR,12.38,10,-1.225,73.85
+sleeper,14,6,Chuba Hubbard,RB,19.41,12,6.384,93.69
+sleeper,14,6,Chris Olave,WR,13.21,12,-0.63,54.15
+sleeper,14,6,Bryce Young,QB,18.28,9,-0.305,48.25
+sleeper,14,6,Chicago Bears,DEF,11.45,3,3.723,45.89
+sleeper,14,7,Jake Bates,K,7.36,8,1.599,18.36
+sleeper,14,7,Jaylen Waddle,WR,10.37,12,-2.72,35.12
+sleeper,14,7,Travis Etienne Jr.,RB,10.06,7,-1.57,4.57
+sleeper,14,7,Kyle Pitts Sr.,TE,7.76,8,-4.053,20.44
+sleeper,14,7,Khalil Shakir,WR,9.08,7,0.882,22.87
+sleeper,14,7,Kyren Williams,RB,9.69,12,-1.527,98.37
+sleeper,14,7,Kenneth Walker III,RB,22.83,9,4.704,100.45
+sleeper,14,7,Brock Purdy,QB,19.71,10,3.329,35.76
+sleeper,14,7,Jaxon Smith-Njigba,WR,21.76,12,1.584,140.77
+sleeper,14,7,Philadelphia Eagles,DEF,7.82,4,-2.822,42.24
+sleeper,14,8,Rashee Rice,WR,12.86,10,-3.404,29.71
+sleeper,14,8,Matthew Golden,WR,15.57,12,3.47,61.78
+sleeper,14,8,Travis Kelce,TE,12.81,12,0.461,52.59
+sleeper,14,8,Chris Boswell,K,5.1,12,3.479,18.02
+sleeper,14,8,Jared Goff,QB,19.72,12,-0.235,47.47
+sleeper,14,8,Derrick Henry,RB,14.38,12,-0.36,73.48
+sleeper,14,8,Aaron Jones Sr.,RB,10.67,12,-0.155,20.88
+sleeper,14,8,Rhamondre Stevenson,RB,15.18,12,0.853,113.36
+sleeper,14,8,Jameson Williams,WR,13.29,12,0.03,58.13
+sleeper,14,8,Seattle Seahawks,DEF,8.5,12,0.305,19.11
+sleeper,14,9,Rome Odunze,WR,13.36,12,2.283,52.42
+sleeper,14,9,Ladd McConkey,WR,13.35,9,-1.838,55.28
+sleeper,14,9,Bhayshul Tuten,RB,10.78,10,2.799,49.19
+sleeper,14,9,Ollie Gordon II,RB,8.78,9,0.379,32.89
+sleeper,14,9,Harold Fannin Jr.,TE,10.28,10,-0.245,51.19
+sleeper,14,9,Patrick Mahomes,QB,19.94,12,0.181,70.08
+sleeper,14,9,Josh Jacobs,RB,12.79,4,-0.497,111.94
+sleeper,14,9,Chase McLaughlin,K,6.2,10,2.136,30.73
+sleeper,14,9,Drake London,WR,14.42,12,-1.174,57.18
+sleeper,14,9,Green Bay Packers,DEF,5.98,3,4.163,1.79
+sleeper,14,10,Caleb Williams,QB,18.87,9,1.415,63.97
+sleeper,14,10,Omarion Hampton,RB,13.83,11,-2.229,29.04
+sleeper,14,10,Jordyn Tyson,WR,6.89,4,-1.828,65.95
+sleeper,14,10,Drew Stevens,K,6.9,1,3.0,0.0
+sleeper,14,10,T.J. Hockenson,TE,11.88,9,0.872,26.96
+sleeper,14,10,CeeDee Lamb,WR,0.0,13,3.409,120.83
+sleeper,14,10,Nico Collins,WR,15.16,10,-1.772,71.79
+sleeper,14,10,Javonte Williams,RB,0.0,13,0.157,83.87
+sleeper,14,10,Chase Brown,RB,9.84,12,-2.932,46.07
+sleeper,14,10,Houston Texans,DEF,7.54,11,-1.419,23.48
