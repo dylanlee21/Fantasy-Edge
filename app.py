@@ -1189,7 +1189,16 @@ def _roster_player_row(p):
         _tier_badge(p["pos"], p["pos_num"], p["pos_rank"]),
     ], className="ros-prow")
 
-def _roster_team_row(i, t, max_value, n_teams=12):
+def _vs_proj_map(league):
+    """Average (actual - projected) per completed week for each team in a league."""
+    if league_projections.empty: return {}
+    d = league_projections[league_projections["league"] == league]
+    out = {}
+    for tid, g in d.groupby("team_id"):
+        out[int(tid)] = g
+    return out
+
+def _roster_team_row(i, t, max_value, n_teams=12, league="espn"):
     mine = t["owner"] in MY_OWNERS
     width = t["value"] / max_value * 100 if max_value else 0
     segs = []
@@ -1198,6 +1207,14 @@ def _roster_team_row(i, t, max_value, n_teams=12):
         segs.append(html.Div(str(t["room_rank"][pos]), className="ros-seg",
                              style={"width": f"{share}%", "background": POS_C[pos]}))
     stat = lambda k, v: html.Span([html.Span(k, style={"color": TFAINT, "marginRight": "5px"}), v], className="ros-stat")
+    try: games = sum(int(x) for x in str(t["record"]).split("-"))
+    except ValueError: games = 0
+    ppg = t["pf"] / games if games else None
+    vsp = None
+    g = _vs_proj_map(league).get(int(t["id"]))
+    if g is not None and games:
+        g = g[g["week"] <= games]
+        if len(g): vsp = float((g["actual"] - g["projected"]).mean())
     summary = html.Summary([
         html.Div([
             html.Div(str(i), className="ros-rank", style={"color": _rank_color(i, n_teams)}),
@@ -1210,6 +1227,9 @@ def _roster_team_row(i, t, max_value, n_teams=12):
                     html.Span(f"{t['value'] / 10:,.0f}", className="ros-value"),
                     stat("Owner", t["owner"]), stat("Record", t["record"]),
                     stat("PF", f"{t['pf']:.2f}"), stat("PA", f"{t['pa']:.2f}"),
+                    stat("PPG", f"{ppg:.2f}" if ppg is not None else "—"),
+                    stat("vs Proj", html.Span(f"{vsp:+.2f}", style={"color": GREEN if vsp >= 0 else RED})
+                         if vsp is not None else "—"),
                 ], className="ros-meta"),
             ], style={"flex": "1", "minWidth": "0"}),
             html.Span("▾", className="ros-caret"),
@@ -1255,7 +1275,7 @@ def render_league_rosters(league="espn"):
                  style={"display": "flex", "justifyContent": "space-between", "alignItems": "flex-start", "gap": "16px"}),
         legend,
         html.Div([
-            html.Div([_roster_team_row(i, t, max_v, len(teams)) for i, t in enumerate(teams, 1)], style={"flex": "1", "minWidth": "0"}),
+            html.Div([_roster_team_row(i, t, max_v, len(teams), league) for i, t in enumerate(teams, 1)], style={"flex": "1", "minWidth": "0"}),
             html.Div(waiver_col, style={"width": "290px", "flexShrink": "0"}),
         ], style={"display": "flex", "gap": "16px", "alignItems": "flex-start", "flexWrap": "wrap"}),
     ])
